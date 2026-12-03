@@ -17,7 +17,11 @@ class PerfilIntegrationTest extends TestBase {
               "salarioMinimo": 20000,
               "modalidad": "HIBRIDO",
               "ubicacion": "Sevilla",
-              "tecnologias": [
+              "web": "https://ejemplo.com/portfolio",
+              "disponibilidad": "Fines de semana e incorporación inmediata",
+              "carnetConducir": "B",
+              "vehiculoPropio": true,
+              "habilidades": [
                 {"nombre": "Java", "nivel": "SOLIDO"},
                 {"nombre": "React", "nivel": "MEDIO"},
                 {"nombre": "Kubernetes", "nivel": "SIN_TOCAR"}
@@ -31,7 +35,7 @@ class PerfilIntegrationTest extends TestBase {
               ],
               "proyectos": [
                 {"nombre": "Proyecto demo", "descripcion": "API REST", "enlace": "https://ejemplo.com",
-                 "tecnologias": "Spring Boot, React"}
+                 "herramientas": "Spring Boot, React"}
               ],
               "idiomas": [
                 {"nombre": "Inglés", "nivel": "B1"}
@@ -45,7 +49,7 @@ class PerfilIntegrationTest extends TestBase {
         mvc.perform(get("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(token)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.salarioMinimo").doesNotExist())
-                .andExpect(jsonPath("$.tecnologias", hasSize(0)));
+                .andExpect(jsonPath("$.habilidades", hasSize(0)));
     }
 
     @Test
@@ -61,9 +65,14 @@ class PerfilIntegrationTest extends TestBase {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.salarioMinimo").value(20000))
                 .andExpect(jsonPath("$.modalidad").value("HIBRIDO"))
-                .andExpect(jsonPath("$.tecnologias", hasSize(3)))
-                .andExpect(jsonPath("$.tecnologias[0].nombre").value("Java"))
-                .andExpect(jsonPath("$.tecnologias[2].nivel").value("SIN_TOCAR"))
+                .andExpect(jsonPath("$.web").value("https://ejemplo.com/portfolio"))
+                .andExpect(jsonPath("$.disponibilidad").value("Fines de semana e incorporación inmediata"))
+                .andExpect(jsonPath("$.carnetConducir").value("B"))
+                .andExpect(jsonPath("$.vehiculoPropio").value(true))
+                .andExpect(jsonPath("$.proyectos[0].herramientas").value("Spring Boot, React"))
+                .andExpect(jsonPath("$.habilidades", hasSize(3)))
+                .andExpect(jsonPath("$.habilidades[0].nombre").value("Java"))
+                .andExpect(jsonPath("$.habilidades[2].nivel").value("SIN_TOCAR"))
                 .andExpect(jsonPath("$.experiencias[0].inicio").value("2026-02"))
                 .andExpect(jsonPath("$.formaciones[0].titulo").value("CFGS DAM"))
                 .andExpect(jsonPath("$.proyectos[0].nombre").value("Proyecto demo"))
@@ -80,11 +89,11 @@ class PerfilIntegrationTest extends TestBase {
         mvc.perform(put("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"salarioMinimo": 22000, "tecnologias": [{"nombre": "Docker", "nivel": "MEDIO"}]}
+                                {"salarioMinimo": 22000, "habilidades": [{"nombre": "Docker", "nivel": "MEDIO"}]}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.salarioMinimo").value(22000))
-                .andExpect(jsonPath("$.tecnologias", hasSize(1)))
+                .andExpect(jsonPath("$.habilidades", hasSize(1)))
                 .andExpect(jsonPath("$.experiencias", hasSize(0)));
     }
 
@@ -98,7 +107,7 @@ class PerfilIntegrationTest extends TestBase {
 
         mvc.perform(get("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(luis)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.tecnologias", hasSize(0)));
+                .andExpect(jsonPath("$.habilidades", hasSize(0)));
     }
 
     @Test
@@ -115,7 +124,7 @@ class PerfilIntegrationTest extends TestBase {
         mvc.perform(put("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"tecnologias": [{"nombre": "Java", "nivel": "EXPERTO"}]}
+                                {"habilidades": [{"nombre": "Java", "nivel": "EXPERTO"}]}
                                 """))
                 .andExpect(status().isBadRequest());
     }

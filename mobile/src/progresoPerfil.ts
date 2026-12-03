@@ -9,13 +9,13 @@ export interface ProgresoPerfil {
 
 /**
  * Cuánto ha rellenado el usuario de lo que la IA necesita para evaluar ofertas y hacer el CV.
- * El stack y la experiencia o proyectos pesan más porque sin ellos el CV sale vacío.
+ * Las habilidades y la experiencia o proyectos pesan más porque sin ellos el CV sale vacío.
  */
 export function calcularProgreso(perfil: Perfil | null): ProgresoPerfil {
-  if (!perfil) return { porcentaje: 0, pendientes: ['tu stack', 'tu experiencia o proyectos', 'tu formación'] };
+  if (!perfil) return { porcentaje: 0, pendientes: ['tus habilidades', 'tu experiencia o proyectos', 'tu formación'] };
 
   const criterios: { hecho: boolean; peso: number; nombre: string }[] = [
-    { hecho: perfil.tecnologias.length >= 3, peso: 25, nombre: 'tu stack (al menos 3 tecnologías)' },
+    { hecho: perfil.habilidades.length >= 3, peso: 25, nombre: 'tus habilidades (al menos 3)' },
     { hecho: perfil.experiencias.length + perfil.proyectos.length > 0, peso: 25, nombre: 'tu experiencia o proyectos' },
     { hecho: perfil.formaciones.length > 0, peso: 15, nombre: 'tu formación' },
     { hecho: !!perfil.titular, peso: 10, nombre: 'el titular del CV' },

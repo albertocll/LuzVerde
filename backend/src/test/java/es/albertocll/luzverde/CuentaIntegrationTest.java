@@ -52,7 +52,7 @@ class CuentaIntegrationTest extends TestBase {
                         .header(HttpHeaders.AUTHORIZATION, bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"ubicacion": "Sevilla", "tecnologias": [{"nombre": "Java", "nivel": "SOLIDO"}],
+                                {"ubicacion": "Sevilla", "habilidades": [{"nombre": "Java", "nivel": "SOLIDO"}],
                                  "idiomas": [{"nombre": "Inglés", "nivel": "B1"}]}
                                 """))
                 .andExpect(status().isOk());
@@ -119,7 +119,7 @@ class CuentaIntegrationTest extends TestBase {
                         .header(HttpHeaders.AUTHORIZATION, bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"ubicacion": "Sevilla", "tecnologias": [{"nombre": "Java", "nivel": "SOLIDO"}]}
+                                {"ubicacion": "Sevilla", "habilidades": [{"nombre": "Java", "nivel": "SOLIDO"}]}
                                 """))
                 .andExpect(status().isOk());
         for (String t : new String[]{token, otroToken}) {

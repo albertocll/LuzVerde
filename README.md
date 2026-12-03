@@ -24,6 +24,7 @@
 - Pegas el texto de una oferta y la IA lo compara con tu perfil: **verde** si encaja, **amarillo** si encaja a medias, **rojo** si no. Te dice qué tienes a favor, qué te falta, qué banderas rojas ve y qué harías tú en su lugar.
 - Con un toque genera un **CV en PDF y Word pensado para los filtros ATS** y una carta de presentación de 150 palabras como máximo.
 - La regla dura es que **el CV no inventa nada**. Si la oferta pide algo que no está en tu perfil, no aparece en el CV y te lo dice como hueco.
+- Sirve para **cualquier sector**: hostelería, comercio, logística, sanidad, oficina o tecnología. El perfil guarda habilidades, carnés y disponibilidad, y el evaluador conoce las banderas rojas de cada tipo de oferta, como pagar el uniforme o trabajar sin contrato.
 
 Proyecto de portfolio de Alberto ([github.com/albertocll](https://github.com/albertocll)). Backend propio en Spring Boot con PostgreSQL y app en React Native con Expo.
 
@@ -60,7 +61,7 @@ Entra con cualquier email y contraseña. El modo demo no entra en la build de pr
 - 📄 **CV para ATS** en PDF (texto seleccionable) y DOCX, una columna, sin tablas ni gráficos
 - ✉️ **Carta de presentación** de 150 palabras como máximo, lista para compartir
 - 🛡️ **GuardianVeracidad**: comprueba en el servidor que el CV y la carta no mencionan nada que no esté en tu perfil
-- 👤 **Perfil profesional** con stack por niveles, experiencia, proyectos, formación, idiomas, salario mínimo y modalidad
+- 👤 **Perfil profesional** para cualquier oficio: habilidades por niveles, experiencia, proyectos y logros, formación, idiomas, carné de conducir, vehículo propio, disponibilidad, salario mínimo y modalidad
 - 📊 **Barra de progreso del perfil** que te dice qué rellenar para que la IA tenga lo que necesita
 - 🔐 **Autenticación JWT**, token en el almacén seguro de Android y límite de intentos de login
 - 💸 **Gasto de IA controlado**: 10 usos por usuario y día y tope de tokens por llamada
@@ -251,13 +252,14 @@ Pruebas de extremo a extremo con Maestro en `mobile/.maestro` (login, candidatur
 
 `POST /cv` genera un CV adaptado a la oferta en PDF y DOCX, más una carta de presentación.
 
-Formato pensado para ATS: una sola columna, sin tablas, imágenes, iconos ni barras de nivel, Helvetica en el PDF y Arial en el DOCX, apartados con nombres normales (Perfil, Tecnologías, Experiencia, Proyectos, Formación, Idiomas) y fechas en formato `MM/AAAA`.
+Formato pensado para ATS: una sola columna, sin tablas, imágenes, iconos ni barras de nivel, Helvetica en el PDF y Arial en el DOCX, apartados con nombres normales (Perfil, Habilidades, Experiencia, Proyectos y logros, Formación, Idiomas, Otros datos) y fechas en formato `MM/AAAA`.
 
 Cómo se asegura que no inventa nada, sin fiarse solo del modelo:
 
 - Puestos, empresas, fechas, títulos y centros salen siempre del perfil. El modelo solo elige el orden y reformula las viñetas.
-- Las tecnologías del CV son las del perfil con nivel sólido o medio. Si el modelo propone otra, se descarta.
-- Cualquier frase que nombre una tecnología que pide la oferta y que no tienes se elimina del CV y de la carta, y esa tecnología pasa a la lista de huecos.
+- Las habilidades del CV son las del perfil con nivel sólido o medio. Si el modelo propone otra, se descarta.
+- Cualquier frase que nombre una habilidad, herramienta o carné que pide la oferta y que no tienes se elimina del CV y de la carta, y pasa a la lista de huecos. Una camarera sin coctelería no verá "cócteles de autor" en su CV, igual que un programador sin Kubernetes no lo verá en el suyo.
+- Carné de conducir, vehículo propio y disponibilidad van al apartado Otros datos tal cual los escribiste, sin pasar por el modelo.
 - Las experiencias y proyectos que el modelo no use se añaden igualmente con tu texto.
 
 Así queda el PDF, generado por `RenderizadorPdf` con un perfil de ejemplo:

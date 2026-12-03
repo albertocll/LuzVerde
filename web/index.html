@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Pega una oferta de empleo y te dice si encaja con tu perfil. App Android con Spring Boot, Expo y Claude.">
 <title>Luz Verde</title>
-<meta name="description" content="Luz Verde evalúa ofertas de empleo contra tu perfil con un semáforo y genera un CV adaptado que no inventa nada. App Android con Spring Boot y Expo.">
+<meta name="description" content="Luz Verde evalúa ofertas de empleo de cualquier sector contra tu perfil con un semáforo y genera un CV adaptado que no inventa nada. App Android con Spring Boot y Expo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -190,12 +190,12 @@ section{padding-block:clamp(64px,9vw,112px)}
       <div class="hero-text">
         <p class="eyebrow" style="color:#8FB5A3">Asesor de empleo para Android</p>
         <h1 id="titulo" style="margin-top:18px">Pega la oferta. Te digo si es <em>luz verde</em>.</h1>
-        <p class="lead">Luz Verde compara cada oferta con tu perfil real y te da un semáforo con lo que tienes a favor, lo que te falta y las banderas rojas. Si te presentas, te prepara un CV y una carta para esa oferta sin inventar nada.</p>
+        <p class="lead">Luz Verde compara cada oferta con tu perfil real y te da un semáforo con lo que tienes a favor, lo que te falta y las banderas rojas. Si te presentas, te prepara un CV y una carta para esa oferta sin inventar nada. Vale para cualquier oficio: hostelería, comercio, almacén, sanidad, oficina o tecnología.</p>
         <div class="ctas">
           <a class="btn go" href="https://github.com/albertocll/LuzVerde">Ver el código</a>
           <a class="btn ghost" href="#pantallas">Ver la app</a>
         </div>
-        <p class="facts"><span>Java 21 · Spring Boot 3.5</span><span>Expo SDK 58</span><span>49 tests · 94 % cobertura</span></p>
+        <p class="facts"><span>Java 21 · Spring Boot 3.5</span><span>Expo SDK 58</span><span>126 tests · 95 % cobertura</span></p>
       </div>
 
       <div class="demo">
@@ -206,15 +206,15 @@ section{padding-block:clamp(64px,9vw,112px)}
         </div>
         <article class="ficha" data-s="verde" aria-live="polite">
           <span class="tag" id="f-tag">Verde · Preséntate</span>
-          <h3 id="f-puesto">Desarrollador Java junior</h3>
-          <p class="emp" id="f-emp">Norte Digital · híbrido · 26.000 €</p>
+          <h3 id="f-puesto">Dependienta de moda</h3>
+          <p class="emp" id="f-emp">Tiendas Brisa · Sevilla · 1.350 € al mes</p>
           <dl>
-            <div><dt>A favor</dt><dd id="f-pro">Java 21 y Spring Boot con nivel sólido. Salario por encima de tu mínimo.</dd></div>
-            <div><dt>Te falta</dt><dd id="f-hueco">Kafka, que la oferta pone como deseable.</dd></div>
+            <div><dt>A favor</dt><dd id="f-pro">Tres años de atención al cliente y caja con TPV. El sueldo supera tu mínimo.</dd></div>
+            <div><dt>Te falta</dt><dd id="f-hueco">Inglés básico, que la oferta pone como deseable.</dd></div>
           </dl>
-          <p class="accion" id="f-accion">Envíala esta semana y cita el proyecto de Spring Boot de tu perfil.</p>
+          <p class="accion" id="f-accion">Envíala hoy y cita tu experiencia en campañas de rebajas.</p>
         </article>
-        <p class="ejemplo">Ejemplo con datos de la demo. Toca las luces.</p>
+        <p class="ejemplo">Tres ofertas de ejemplo de sectores distintos. Toca las luces.</p>
       </div>
     </div>
   </section>
@@ -226,7 +226,7 @@ section{padding-block:clamp(64px,9vw,112px)}
         <h2 id="como-t">Tres pasos entre la oferta y el envío</h2>
       </div>
       <div class="pasos">
-        <div class="paso"><span class="n">Paso 1</span><h3>Rellenas tu perfil una vez</h3><p>Stack con nivel (sólido, medio o sin tocar), experiencia, proyectos, formación, idiomas, salario mínimo y modalidad.</p></div>
+        <div class="paso"><span class="n">Paso 1</span><h3>Rellenas tu perfil una vez</h3><p>Habilidades con nivel (sólido, medio o sin tocar), experiencia, formación, carnés, disponibilidad, idiomas, salario mínimo y modalidad. Sirve igual para una camarera que para un programador.</p></div>
         <div class="paso"><span class="n">Paso 2</span><h3>Pegas una oferta</h3><p>Claude la lee contra tu perfil y responde siempre con la misma forma: semáforo, pros, huecos, banderas rojas y qué hacer.</p></div>
         <div class="paso"><span class="n">Paso 3</span><h3>Generas el CV</h3><p>PDF y Word de una columna, pensados para pasar filtros ATS, más una carta de 150 palabras como máximo. La candidatura queda guardada.</p></div>
       </div>
@@ -240,14 +240,14 @@ section{padding-block:clamp(64px,9vw,112px)}
         <h2 id="gar-t">El CV no inventa nada</h2>
         <p class="lead">No basta con pedírselo al modelo. Hay una capa en el servidor que revisa cada frase antes de que llegue al PDF.</p>
         <div class="tachado" aria-label="Ejemplo de frase eliminada">
-          <span class="ok">Desarrollé una API REST con Spring Boot y PostgreSQL.</span><br>
-          <del>Desplegué los servicios en Kubernetes.</del>
-          <span class="nota">Kubernetes lo pide la oferta y no está en tu perfil. La frase sale del CV y la tecnología pasa a la lista de huecos.</span>
+          <span class="ok">Atendí una terraza de 20 mesas y cobré con TPV.</span><br>
+          <del>Preparé cócteles de autor en eventos.</del>
+          <span class="nota">La oferta pide coctelería y en tu perfil está como "sin tocar". La frase sale del CV y la coctelería pasa a la lista de huecos.</span>
         </div>
       </div>
       <ul class="reglas">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Puestos, empresas, fechas, títulos y centros salen siempre de tu perfil. El modelo solo ordena y reformula.</p></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>En el CV solo aparecen tecnologías con nivel sólido o medio. Si el modelo propone otra, se descarta.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>En el CV solo aparecen habilidades con nivel sólido o medio y los carnés que tienes. Si el modelo propone otra cosa, se descarta.</p></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Las experiencias que el modelo no use se añaden igualmente con tu texto original.</p></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>La clave de Anthropic vive solo en el servidor. La app nunca la ve, y cada usuario tiene 10 usos de IA al día.</p></li>
       </ul>
@@ -264,7 +264,7 @@ section{padding-block:clamp(64px,9vw,112px)}
         <figure class="pantalla"><div class="marco"><img src="img/candidaturas.webp" alt="Pantalla Candidaturas: lista con estados Entrevista, Esperando respuesta, Enviada y Pendiente" width="585" height="1266" loading="lazy"></div><figcaption><b>Candidaturas</b>Filtro por estado y resumen de activas, entrevistas y esperas.</figcaption></figure>
         <figure class="pantalla"><div class="marco"><img src="img/evaluar.webp" alt="Pantalla Evaluar: campo para pegar la oferta y evaluaciones recientes con semáforo" width="585" height="1266" loading="lazy"></div><figcaption><b>Evaluar</b>Pegas la oferta y ves el semáforo. Desde ahí, guardar o generar CV.</figcaption></figure>
         <figure class="pantalla"><div class="marco"><img src="img/cv.webp" alt="Pantalla CV: CV generados con descarga en PDF y Word" width="585" height="1266" loading="lazy"></div><figcaption><b>CV</b>Descarga en PDF o Word, con la carta y los huecos detectados.</figcaption></figure>
-        <figure class="pantalla"><div class="marco"><img src="img/perfil.webp" alt="Pantalla Perfil: datos de contacto, stack con niveles y experiencia" width="585" height="1266" loading="lazy"></div><figcaption><b>Perfil</b>Tu stack con niveles, experiencia, proyectos e idiomas.</figcaption></figure>
+        <figure class="pantalla"><div class="marco"><img src="img/perfil.webp" alt="Pantalla Perfil: datos de contacto, habilidades con niveles y experiencia" width="585" height="1266" loading="lazy"></div><figcaption><b>Perfil</b>Tus habilidades con niveles, experiencia, formación, carnés y disponibilidad.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -339,9 +339,9 @@ section{padding-block:clamp(64px,9vw,112px)}
 <script>
 (function(){
   var datos={
-    verde:{tag:"Verde · Preséntate",puesto:"Desarrollador Java junior",emp:"Norte Digital · híbrido · 26.000 €",pro:"Java 21 y Spring Boot con nivel sólido. Salario por encima de tu mínimo.",hueco:"Kafka, que la oferta pone como deseable.",accion:"Envíala esta semana y cita el proyecto de Spring Boot de tu perfil."},
-    amarillo:{tag:"Amarillo · Pregunta antes",puesto:"Programador full stack",emp:"Logística Ébano · presencial · salario sin publicar",pro:"React Native y TypeScript, que usas en tus proyectos.",hueco:"Angular y tres años de experiencia en producción.",accion:"Pide el rango salarial antes de dedicarle una tarde al CV."},
-    rojo:{tag:"Rojo · Déjala pasar",puesto:"Analista programador COBOL",emp:"Seguros Altamar · presencial 5 días",pro:"Conoces SQL y el sector seguros por tus prácticas.",hueco:"COBOL, CICS y mainframe. Modalidad fuera de lo que buscas.",accion:"Descártala y guarda el tiempo para ofertas en verde."}
+    verde:{tag:"Verde · Preséntate",puesto:"Dependienta de moda",emp:"Tiendas Brisa · Sevilla · 1.350 € al mes",pro:"Tres años de atención al cliente y caja con TPV. El sueldo supera tu mínimo.",hueco:"Inglés básico, que la oferta pone como deseable.",accion:"Envíala hoy y cita tu experiencia en campañas de rebajas."},
+    amarillo:{tag:"Amarillo · Pregunta antes",puesto:"Desarrollador full stack junior",emp:"Logística Ébano · presencial · salario sin publicar",pro:"React Native y TypeScript, que usas en tus proyectos.",hueco:"Angular y tres años de experiencia en producción.",accion:"Pide el rango salarial antes de dedicarle una tarde al CV."},
+    rojo:{tag:"Rojo · Déjala pasar",puesto:"Camarero de eventos",emp:"Eventos Aurora · fines de semana · pago a convenir",pro:"Experiencia en sala y curso de manipulador de alimentos.",hueco:"Coctelería, que en tu perfil está como sin tocar.",accion:"Piden pagar 60 € por el uniforme y no hablan de contrato. Dos banderas rojas: déjala pasar."}
   };
   var luces=document.querySelectorAll(".luz"),ficha=document.querySelector(".ficha");
   function pon(s){

@@ -54,11 +54,14 @@ export const perfilDemo: Perfil = {
   titular: 'Desarrollador backend Java y Spring Boot',
   telefono: '600 000 000',
   linkedin: 'linkedin.com/in/demo',
-  github: 'github.com/demo',
+  web: 'github.com/demo',
   salarioMinimo: 24000,
   modalidad: 'HIBRIDO',
   ubicacion: 'Madrid',
-  tecnologias: [
+  disponibilidad: 'Incorporación inmediata',
+  carnetConducir: 'B',
+  vehiculoPropio: false,
+  habilidades: [
     { nombre: 'Java', nivel: 'SOLIDO' },
     { nombre: 'Spring Boot', nivel: 'SOLIDO' },
     { nombre: 'PostgreSQL', nivel: 'MEDIO' },
@@ -81,7 +84,7 @@ export const perfilDemo: Perfil = {
       nombre: 'Luz Verde',
       descripcion: 'Asesor de empleo con IA para Android.',
       enlace: 'github.com/demo/luz-verde',
-      tecnologias: 'Spring Boot, PostgreSQL, Expo',
+      herramientas: 'Spring Boot, PostgreSQL, Expo',
     },
   ],
   idiomas: [

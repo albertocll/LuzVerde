@@ -46,7 +46,7 @@ erDiagram
     USUARIOS ||--o{ EVALUACIONES : pide
     USUARIOS ||--o{ CVS : genera
     USUARIOS ||--o{ USOS_IA : consume
-    PERFILES ||--o{ PERFIL_TECNOLOGIAS : ""
+    PERFILES ||--o{ PERFIL_HABILIDADES : ""
     PERFILES ||--o{ PERFIL_EXPERIENCIAS : ""
     PERFILES ||--o{ PERFIL_FORMACIONES : ""
     PERFILES ||--o{ PERFIL_PROYECTOS : ""

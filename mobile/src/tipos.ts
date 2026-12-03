@@ -1,6 +1,6 @@
 export type EstadoCandidatura = 'PENDIENTE' | 'ENVIADA' | 'ESPERANDO_RESPUESTA' | 'ENTREVISTA' | 'DESCARTADA';
 export type Semaforo = 'VERDE' | 'AMARILLO' | 'ROJO';
-export type NivelTecnologia = 'SOLIDO' | 'MEDIO' | 'SIN_TOCAR';
+export type NivelHabilidad = 'SOLIDO' | 'MEDIO' | 'SIN_TOCAR';
 export type Modalidad = 'PRESENCIAL' | 'HIBRIDO' | 'REMOTO';
 
 export interface Sesion {
@@ -21,9 +21,9 @@ export interface Candidatura {
 
 export type CandidaturaDatos = Omit<Candidatura, 'id'>;
 
-export interface TecnologiaPerfil {
+export interface HabilidadPerfil {
   nombre: string;
-  nivel: NivelTecnologia;
+  nivel: NivelHabilidad;
 }
 
 export interface Experiencia {
@@ -45,7 +45,7 @@ export interface Proyecto {
   nombre: string;
   descripcion: string | null;
   enlace: string | null;
-  tecnologias: string | null;
+  herramientas: string | null;
 }
 
 export interface Idioma {
@@ -57,11 +57,14 @@ export interface Perfil {
   titular: string | null;
   telefono: string | null;
   linkedin: string | null;
-  github: string | null;
+  web: string | null;
   salarioMinimo: number | null;
   modalidad: Modalidad | null;
   ubicacion: string | null;
-  tecnologias: TecnologiaPerfil[];
+  disponibilidad: string | null;
+  carnetConducir: string | null;
+  vehiculoPropio: boolean | null;
+  habilidades: HabilidadPerfil[];
   experiencias: Experiencia[];
   formaciones: Formacion[];
   proyectos: Proyecto[];

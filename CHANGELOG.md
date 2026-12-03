@@ -4,7 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ## [sin publicar]
 
+### cambiado
+
+- Luz Verde sirve para ofertas de cualquier sector, no solo de tecnología. En el perfil, "Stack" pasa a "Habilidades", GitHub pasa a "Web o portfolio" y "Proyectos" a "Proyectos y logros". En la API, `tecnologias` pasa a `habilidades`, `github` a `web` y `proyectos[].tecnologias` a `proyectos[].herramientas` (migración V3).
+- Los prompts de evaluación y de CV valen para cualquier oficio. El evaluador detecta banderas rojas como pagar uniforme o formación, trabajar sin contrato o periodos de prueba sin pagar, y convierte sueldos por hora o por mes antes de compararlos con tu mínimo.
+- Evaluar una oferta y generar un CV ya no tienen una conexión de la base de datos ocupada mientras esperan a Claude.
+
 ### añadido
+
+- Perfil con disponibilidad, carné de conducir y vehículo propio. Salen en el CV en el apartado Otros datos.
+- GuardianVeracidad reconoce carnés: si la oferta pide "carnet C" y solo tienes el B, la frase sale del CV y pasa a huecos.
 
 - Modo oscuro que sigue el tema del sistema al abrir la app.
 - Selector de fecha nativo en candidaturas. En la web del modo demo sigue el campo de texto.
