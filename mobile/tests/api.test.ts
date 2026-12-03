@@ -75,7 +75,7 @@ describe('api', () => {
     const error = await api.evaluar('oferta').catch((e) => e);
 
     expect(error.codigo).toBe('AI_DAILY_LIMIT');
-    expect(error.message).toContain('límite de usos de IA');
+    expect(error.message).toContain('usos de IA de hoy');
   });
 
   it('distingue los intentos de login del límite de IA aunque los dos sean 429', async () => {
@@ -179,5 +179,28 @@ describe('api', () => {
       'DELETE http://servidor.test/api/v1/evaluaciones/7',
       'DELETE http://servidor.test/api/v1/cv/9',
     ]);
+  });
+
+  it('activa Premium mandando el token de compra al servidor', async () => {
+    fetchSimulado.mockResolvedValue(respuesta(200, { plan: 'PREMIUM', limiteDiario: 30 }));
+    fijarToken('abc');
+
+    const plan = await api.activarPremium('luzverde_premium', 'token-de-google');
+
+    expect(plan.plan).toBe('PREMIUM');
+    const [url, opciones] = fetchSimulado.mock.calls[0];
+    expect(url).toBe('http://servidor.test/api/v1/plan/google-play');
+    expect(opciones.method).toBe('POST');
+    expect(JSON.parse(opciones.body)).toEqual({ productoId: 'luzverde_premium', tokenCompra: 'token-de-google' });
+  });
+
+  it('explica el error si la compra es de otra cuenta', async () => {
+    fetchSimulado.mockResolvedValue(respuesta(409, { code: 'PURCHASE_OTHER_ACCOUNT', detail: 'x' }));
+
+    await expect(api.activarPremium('luzverde_premium', 't')).rejects.toMatchObject({
+      estado: 409,
+      codigo: 'PURCHASE_OTHER_ACCOUNT',
+      message: 'Esta suscripción ya está asociada a otra cuenta de LuzVerde.',
+    });
   });
 });
