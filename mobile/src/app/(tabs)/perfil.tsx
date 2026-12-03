@@ -1,5 +1,5 @@
 import * as Sharing from 'expo-sharing';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
 import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 import { api, ErrorApi } from '@/api';
@@ -8,9 +8,10 @@ import { BarraProgreso } from '@/componentes/AvisoPerfil';
 import { AvisoError, Boton, BotonIcono, Campo, Cargando, Chip, Pantalla, Seccion, Tarjeta } from '@/componentes/ui';
 import { cargarUrlServidor, guardarUrlServidor, SERVIDOR_EDITABLE } from '@/config';
 import { esMesValido, oNull } from '@/formato';
+import { textoPlan, textoUsos } from '@/premium';
 import { calcularProgreso } from '@/progresoPerfil';
 import { color, espacio, radio, texto } from '@/tema';
-import type { Experiencia, Formacion, Idioma, Modalidad, NivelHabilidad, Perfil, Proyecto } from '@/tipos';
+import type { Experiencia, Formacion, Idioma, Modalidad, NivelHabilidad, Perfil, PlanInfo, Proyecto } from '@/tipos';
 
 const NIVELES: { valor: NivelHabilidad; nombre: string; color: string; fondo: string }[] = [
   { valor: 'SOLIDO', nombre: 'Sólido', color: color.primario, fondo: color.primarioClaro },
@@ -52,10 +53,12 @@ export default function PantallaPerfil() {
   const [guardado, setGuardado] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [exportando, setExportando] = useState(false);
+  const [plan, setPlan] = useState<PlanInfo | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       cargarUrlServidor().then(setUrl);
+      api.plan().then(setPlan).catch(() => setPlan(null));
       api
         .perfil()
         .then((p) => {
@@ -231,6 +234,18 @@ export default function PantallaPerfil() {
           Nada que no esté aquí aparecerá en tu CV.
         </Text>
       </Tarjeta>
+
+      {plan ? (
+        <Tarjeta estilo={{ marginBottom: espacio.l }} alPulsar={() => router.push('/premium')}>
+          <Text style={texto.etiqueta}>{textoPlan(plan)}</Text>
+          <Text style={[texto.suave, { marginTop: espacio.xs, fontSize: 13 }]}>
+            {textoUsos(plan)} {plan.plan === 'GRATIS' ? 'Con Premium tienes 30 al día.' : ''}
+          </Text>
+          <Text style={[texto.etiqueta, { marginTop: espacio.s, color: color.primario }]}>
+            {plan.plan === 'GRATIS' ? 'Ver Premium' : 'Gestionar suscripción'}
+          </Text>
+        </Tarjeta>
+      ) : null}
 
       <AvisoError mensaje={error} />
 

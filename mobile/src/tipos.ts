@@ -103,3 +103,21 @@ export interface Cv {
   urlPdf: string;
   urlDocx: string;
 }
+
+export type NombrePlan = 'GRATIS' | 'PREMIUM';
+
+/** Respuesta de GET /plan. */
+export interface PlanInfo {
+  plan: NombrePlan;
+  limiteDiario: number;
+  usadosHoy: number;
+  restantesHoy: number;
+  /** Fin del periodo pagado (ISO), o null en el plan gratis. */
+  premiumHasta: string | null;
+  /** Id de la suscripción en Google Play. */
+  productoId: string;
+  /** Se pasa a Google al comprar para atar la compra a esta cuenta. */
+  cuentaCompra: string;
+  /** False si el servidor todavía no puede comprobar compras. */
+  pagosActivos: boolean;
+}

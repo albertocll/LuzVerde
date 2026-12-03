@@ -1,6 +1,6 @@
 import { ErrorApi } from '../api';
 import type { api as apiReal } from '../api';
-import type { Candidatura, CandidaturaDatos, Cv, Evaluacion, Perfil, Sesion } from '../tipos';
+import type { Candidatura, CandidaturaDatos, Cv, Evaluacion, Perfil, PlanInfo, Sesion } from '../tipos';
 import { candidaturasDemo, cvsDemo, evaluacionesDemo, perfilDemo } from './datos';
 
 /**
@@ -16,6 +16,17 @@ let evaluaciones = [...evaluacionesDemo];
 let cvs = [...cvsDemo];
 let siguienteId = 100;
 
+const planDemo: PlanInfo = {
+  plan: 'GRATIS',
+  limiteDiario: 3,
+  usadosHoy: 1,
+  restantesHoy: 2,
+  premiumHasta: null,
+  productoId: 'luzverde_premium',
+  cuentaCompra: 'demo',
+  pagosActivos: false,
+};
+
 const sesionDemo = (nombre = 'Alex Demo'): Sesion => ({ token: 'demo', usuarioId: 1, nombre });
 
 function buscar(id: number): Candidatura {
@@ -28,6 +39,10 @@ export const apiDemo: typeof apiReal = {
   versionMinima: async () => pausa({ versionMinima: '1.0.0' }),
   login: async () => pausa(sesionDemo()),
   registro: async (nombre) => pausa(sesionDemo(nombre || undefined)),
+  plan: async () => pausa(planDemo),
+  activarPremium: async () => {
+    throw new ErrorApi('En la demo web no se puede comprar. Premium se compra en la app de Android.', 503, {}, 'BILLING_NOT_CONFIGURED');
+  },
 
   candidaturas: async (estado) => pausa(candidaturas.filter((c) => !estado || c.estado === estado)),
   candidatura: async (id) => pausa(buscar(id)),

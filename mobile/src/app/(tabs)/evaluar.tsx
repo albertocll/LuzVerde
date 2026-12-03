@@ -19,6 +19,7 @@ export default function Evaluar() {
   const [evaluando, setEvaluando] = useState(false);
   const [generandoCv, setGenerandoCv] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sinUsos, setSinUsos] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -28,6 +29,7 @@ export default function Evaluar() {
 
   const evaluar = async () => {
     setError(null);
+    setSinUsos(false);
     setEvaluando(true);
     try {
       const r = await api.evaluar(oferta.trim());
@@ -35,6 +37,7 @@ export default function Evaluar() {
       setHistorial((h) => [r, ...h.filter((x) => x.id !== r.id)]);
     } catch (e) {
       setError(e instanceof ErrorApi ? e.message : 'No se ha podido evaluar la oferta.');
+      setSinUsos(e instanceof ErrorApi && e.codigo === 'AI_DAILY_LIMIT');
     } finally {
       setEvaluando(false);
     }
@@ -48,6 +51,7 @@ export default function Evaluar() {
       router.push('/cv');
     } catch (e) {
       setError(e instanceof ErrorApi ? e.message : 'No se ha podido generar el CV.');
+      setSinUsos(e instanceof ErrorApi && e.codigo === 'AI_DAILY_LIMIT');
     } finally {
       setGenerandoCv(false);
     }
@@ -65,6 +69,7 @@ export default function Evaluar() {
     <Pantalla titulo="Evaluar oferta" subtitulo="Pega la oferta y te digo si encaja con tu perfil.">
       {resultado ? null : <AvisoPerfil />}
       <AvisoError mensaje={error} />
+      {sinUsos ? <Boton titulo="Ver Premium" icono="star" variante="secundario" alPulsar={() => router.push('/premium')} /> : null}
 
       {resultado ? (
         <>

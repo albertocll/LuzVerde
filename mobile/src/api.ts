@@ -8,6 +8,7 @@ import type {
   Evaluacion,
   EvaluacionResumen,
   Perfil,
+  PlanInfo,
   Sesion,
 } from './tipos';
 
@@ -41,7 +42,11 @@ export function alExpirarSesion(callback: () => void) {
 export const MENSAJES_POR_CODIGO: Record<string, string> = {
   INVALID_CREDENTIALS: 'El email o la contraseña no son correctos.',
   TOO_MANY_ATTEMPTS: 'Demasiados intentos. Espera unos minutos y vuelve a probar.',
-  AI_DAILY_LIMIT: 'Has llegado al límite de usos de IA por hoy. Vuelve mañana.',
+  AI_DAILY_LIMIT: 'Has gastado los usos de IA de hoy. Vuelve mañana o pásate a Premium.',
+  PURCHASE_INVALID: 'Google Play no da por buena esta compra. Si te han cobrado, escríbenos.',
+  PURCHASE_OTHER_ACCOUNT: 'Esta suscripción ya está asociada a otra cuenta de LuzVerde.',
+  BILLING_NOT_CONFIGURED: 'Los pagos aún no están activos. Inténtalo más adelante.',
+  BILLING_FAILED: 'No se ha podido comprobar la compra con Google Play. Prueba en unos minutos.',
   AI_GLOBAL_LIMIT: 'La IA ha llegado a su tope de hoy. Vuelve mañana.',
   AI_NOT_CONFIGURED: 'El servidor no tiene la IA configurada todavía.',
   AI_FAILED: 'El servicio de IA ha fallado. Prueba otra vez en un rato.',
@@ -150,6 +155,11 @@ const apiServidor = {
       throw e;
     }
   },
+
+  plan: () => peticion<PlanInfo>('/plan'),
+  /** Tras comprar en Google Play, el servidor comprueba la compra y activa Premium. */
+  activarPremium: (productoId: string, tokenCompra: string) =>
+    peticion<PlanInfo>('/plan/google-play', { method: 'POST', body: json({ productoId, tokenCompra }) }),
 
   candidaturas: (estado?: EstadoCandidatura) =>
     peticion<Candidatura[]>(`/candidaturas${estado ? `?estado=${estado}` : ''}`),
