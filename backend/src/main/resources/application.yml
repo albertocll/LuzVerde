@@ -56,9 +56,19 @@ luzverde:
     modelo: ${ANTHROPIC_MODELO:claude-haiku-5-5}
     max-tokens: ${ANTHROPIC_MAX_TOKENS:2048}
     url: https://api.anthropic.com/v1/messages
-    limite-diario: ${LIMITE_IA_DIARIO:10}
     # Tope de usos de IA al día entre todos los usuarios. Frena el gasto si alguien crea muchas cuentas.
     limite-global-diario: ${LIMITE_IA_GLOBAL_DIARIO:300}
+
+  planes:
+    # Usos de IA al día. El gratis es corto porque cada uso cuesta dinero en la API de Claude.
+    limite-gratis: ${LIMITE_IA_GRATIS:3}
+    # Premium: tope alto pero con techo, para que una cuenta no dispare el gasto.
+    limite-premium: ${LIMITE_IA_PREMIUM:30}
+    google-play:
+      paquete: ${GOOGLE_PLAY_PAQUETE:es.albertocll.luzverde}
+      producto-id: ${GOOGLE_PLAY_PRODUCTO:luzverde_premium}
+      # JSON de la cuenta de servicio en Base64. Vacío = pagos desactivados.
+      credenciales: ${GOOGLE_PLAY_CREDENCIALES:}
 
 # Swagger solo se activa a propósito (Docker Compose local lo hace). En producción queda apagado.
 springdoc:

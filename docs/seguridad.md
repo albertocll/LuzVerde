@@ -25,7 +25,7 @@ La app guarda nombre, email, contraseña (solo su hash BCrypt), perfil profesion
 | Trazas o mensajes internos en las respuestas | Manejador de errores final con mensaje genérico. `include-stacktrace: never` | `entradasMaliciosasNoRompenNadaNiFiltranTrazas` |
 | Contraseña o hash en las respuestas | Las respuestas de auth solo llevan token, id y nombre | `lasRespuestasNoExponenLaContrasenaNiSuHash` |
 | Clave de la API de Claude expuesta | Solo en variable de entorno del servidor. La app nunca la recibe | Revisión de código y gitleaks en la CI |
-| Gasto descontrolado en la IA | 10 usos por usuario y día, 300 al día entre todos (`LIMITE_IA_GLOBAL_DIARIO`), tope de tokens por llamada y límite mensual en la consola de Anthropic | `limiteDeDiezAlDia`, `elTopeGlobalFrenaATodos` |
+| Gasto descontrolado en la IA | 3 usos al día en el plan gratis y 30 en Premium, 300 al día entre todos (`LIMITE_IA_GLOBAL_DIARIO`), tope de tokens por llamada y límite mensual en la consola de Anthropic | `limiteDeDiezAlDia`, `elTopeGlobalFrenaATodos` |
 | Saltarse el límite de IA con muchas peticiones a la vez | Un candado de PostgreSQL (`pg_advisory_xact_lock`) pone en fila la comprobación y el apunte del uso | `elLimitePorUsuarioAguantaPeticionesALaVez` |
 | Instrucciones escondidas en una oferta (prompt injection) | El texto va entre etiquetas y el prompt dice que es un dato. La salida pasa por un esquema fijo y por `GuardianVeracidad` | Revisión de código |
 | CV con datos inventados | `GuardianVeracidad` | `CvIntegrationTest`, `GuardianVeracidadTest` |

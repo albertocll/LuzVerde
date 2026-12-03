@@ -1,6 +1,6 @@
 package es.albertocll.luzverde;
 
-import es.albertocll.luzverde.ia.ClaudeProperties;
+import es.albertocll.luzverde.plan.PlanService;
 import es.albertocll.luzverde.ia.IaSaturadaException;
 import es.albertocll.luzverde.ia.LimiteSuperadoException;
 import es.albertocll.luzverde.ia.LimiteUsoService;
@@ -31,7 +31,7 @@ class LimiteUsoTest extends TestBase {
     private UsoIaRepository usos;
 
     @Autowired
-    private ClaudeProperties propiedades;
+    private PlanService planes;
 
     @Autowired
     private Clock reloj;
@@ -79,7 +79,7 @@ class LimiteUsoTest extends TestBase {
     @Test
     void elTopeGlobalFrenaATodos() {
         long hoy = usos.countByCreadoEnGreaterThanEqual(Instant.now().minusSeconds(86_400 * 2));
-        LimiteUsoService conTope = new LimiteUsoService(usos, propiedades, reloj, jdbc, (int) hoy + 2);
+        LimiteUsoService conTope = new LimiteUsoService(usos, planes, reloj, jdbc, (int) hoy + 2);
 
         conTope.consumir(usuarioNuevo(), "CV");
         conTope.consumir(usuarioNuevo(), "CV");

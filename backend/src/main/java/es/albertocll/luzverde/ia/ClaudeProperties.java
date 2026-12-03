@@ -9,8 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param modelo       modelo a usar
  * @param maxTokens    tope de tokens de salida por llamada
  * @param url          endpoint de Messages
- * @param limiteDiario usos de IA por usuario y día (evaluaciones y CV juntos)
  */
 @ConfigurationProperties(prefix = "luzverde.claude")
-public record ClaudeProperties(String apiKey, String modelo, int maxTokens, String url, int limiteDiario) {
+public record ClaudeProperties(String apiKey, String modelo, int maxTokens, String url) {
 }

@@ -14,6 +14,7 @@ Alberto [apellidos], [email de contacto]. Luz Verde es un proyecto personal sin 
 - Perfil profesional: titular, teléfono, LinkedIn, web o portfolio, ubicación, disponibilidad, carné de conducir, vehículo propio, salario mínimo, modalidad, habilidades, experiencia, formación, proyectos y logros e idiomas. Todo lo escribe el usuario y todos los campos son opcionales.
 - Candidaturas: empresa, puesto, enlace, estado, fecha y notas.
 - Ofertas que el usuario pega para evaluarlas o para generar un CV, con el resultado de la evaluación y los CV generados.
+- Suscripción Premium, si se compra: el producto, su estado, la fecha en que vence y el token de compra de Google Play. Los datos de pago los gestiona Google y la app no los ve.
 
 La app no recoge ubicación del dispositivo, contactos, fotos ni identificadores publicitarios. No usa analítica ni publicidad.
 
@@ -25,10 +26,11 @@ Para guardar las candidaturas del usuario, evaluar ofertas contra su perfil y ge
 
 - Anthropic: el texto de la oferta y el perfil se envían a la API de Claude para hacer la evaluación o el CV. [Comprobar y enlazar la política de uso de datos de la API de Anthropic vigente.]
 - Railway: aloja el servidor y la base de datos. [Indicar región.]
+- Google Play: cobra la suscripción Premium. El servidor le consulta el estado de la compra con el token. Al comprar, la app envía a Google un identificador anónimo de la cuenta (un hash), nunca el email.
 
 ## cuánto tiempo se guardan
 
-Mientras la cuenta exista. Desde Perfil, "Borrar cuenta y datos" borra al momento la cuenta, el perfil, las candidaturas, las evaluaciones, los CV y el registro de usos de IA (`DELETE /api/v1/cuenta`). No quedan copias en la base de datos. También se puede borrar una evaluación o un CV suelto desde su pantalla.
+Mientras la cuenta exista. Desde Perfil, "Borrar cuenta y datos" borra al momento la cuenta, el perfil, las candidaturas, las evaluaciones, los CV, el registro de usos de IA y la suscripción guardada (`DELETE /api/v1/cuenta`). Borrar la cuenta no cancela el cobro: la suscripción se cancela en Play Store, en Pagos y suscripciones. No quedan copias en la base de datos. También se puede borrar una evaluación o un CV suelto desde su pantalla.
 
 ## derechos
 

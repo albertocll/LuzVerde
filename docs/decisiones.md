@@ -30,7 +30,7 @@ La regla de no inventar experiencia no puede depender de que el modelo obedezca.
 
 Fecha: 2026-11-23
 
-Cada llamada a la IA deja un registro en `usos_ia` antes de hacerse, en su propia transacción. Así cuenta aunque la llamada falle, porque el gasto ya se ha producido. El límite (10 por defecto) es común a evaluaciones y CV.
+Cada llamada a la IA deja un registro en `usos_ia` antes de hacerse, en su propia transacción. Así cuenta aunque la llamada falle, porque el gasto ya se ha producido. El límite depende del plan (3 gratis, 30 Premium) y es común a evaluaciones y CV.
 
 ## 6. modelo pequeño por defecto
 
@@ -89,3 +89,9 @@ Un cambio en una entidad ahora necesita su migración `V<n>__descripcion.sql`. L
 Fecha: 2026-11-25
 
 La app tiene dos entornos, `desarrollo` y `produccion`, elegidos con `EXPO_PUBLIC_ENTORNO` al construir. En desarrollo la URL del backend se cambia desde la app, que es lo cómodo con el emulador. En producción la URL viene de `EXPO_PUBLIC_API_URL`, la app no deja tocarla y la build falla si no es https. Así un usuario de Google Play no puede apuntar la app a otro servidor por error, y una build sin URL no llega a la tienda.
+
+## 15. Premium con Google Play Billing y comprobación en el servidor
+
+Cada uso de IA cuesta dinero, así que el plan gratis da 3 usos al día y Premium, una suscripción mensual en Google Play, da 30. Google cobra el 15 % de las suscripciones. Se descartó AdMob: da pocos céntimos por usuario, obliga a pedir consentimiento de anuncios y no cubre el coste de la IA.
+
+La app nunca decide si el usuario es Premium. Manda el token de compra a `POST /api/v1/plan/google-play` y el backend lo consulta en la API de Google Play con una cuenta de servicio, comprueba el producto, que la compra se hizo desde esta cuenta (`obfuscatedAccountId`, un hash del id) y que el token no lo use otra cuenta, y la reconoce. Después guarda hasta cuándo está pagada y vuelve a preguntar a Google al vencer y una vez al día, así se ven las renovaciones y los reembolsos sin montar notificaciones en tiempo real. Si Google no responde se mantiene lo último que se sabía.
