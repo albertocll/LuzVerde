@@ -57,6 +57,8 @@ luzverde:
     max-tokens: ${ANTHROPIC_MAX_TOKENS:2048}
     url: https://api.anthropic.com/v1/messages
     limite-diario: ${LIMITE_IA_DIARIO:10}
+    # Tope de usos de IA al día entre todos los usuarios. Frena el gasto si alguien crea muchas cuentas.
+    limite-global-diario: ${LIMITE_IA_GLOBAL_DIARIO:300}
 
 # Swagger solo se activa a propósito (Docker Compose local lo hace). En producción queda apagado.
 springdoc:

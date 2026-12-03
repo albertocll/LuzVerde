@@ -22,6 +22,8 @@ luzverde:
     max-tokens: 2048
     url: http://localhost:9/no-se-usa
     limite-diario: 10
+    # Todos los tests comparten la base de datos: el tope global se prueba aparte.
+    limite-global-diario: 100000
 
 # Igual que en producción: Swagger apagado salvo que se active.
 springdoc:

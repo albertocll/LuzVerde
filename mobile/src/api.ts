@@ -42,6 +42,7 @@ export const MENSAJES_POR_CODIGO: Record<string, string> = {
   INVALID_CREDENTIALS: 'El email o la contraseña no son correctos.',
   TOO_MANY_ATTEMPTS: 'Demasiados intentos. Espera unos minutos y vuelve a probar.',
   AI_DAILY_LIMIT: 'Has llegado al límite de usos de IA por hoy. Vuelve mañana.',
+  AI_GLOBAL_LIMIT: 'La IA ha llegado a su tope de hoy. Vuelve mañana.',
   AI_NOT_CONFIGURED: 'El servidor no tiene la IA configurada todavía.',
   AI_FAILED: 'El servicio de IA ha fallado. Prueba otra vez en un rato.',
   VALIDATION_ERROR: 'Revisa los campos marcados.',
