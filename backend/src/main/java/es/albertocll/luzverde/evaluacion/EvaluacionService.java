@@ -150,7 +150,7 @@ public class EvaluacionService {
     }
 
     private long restantes(Long usuarioId) {
-        return Math.max(0, limite.limiteDiario() - limite.usadosHoy(usuarioId));
+        return limite.restantesHoy(usuarioId);
     }
 
     private String perfilEnJson(Long usuarioId) {

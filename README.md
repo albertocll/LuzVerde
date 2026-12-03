@@ -64,7 +64,7 @@ Entra con cualquier email y contraseña. El modo demo no entra en la build de pr
 - 👤 **Perfil profesional** para cualquier oficio: habilidades por niveles, experiencia, proyectos y logros, formación, idiomas, carné de conducir, vehículo propio, disponibilidad, salario mínimo y modalidad
 - 📊 **Barra de progreso del perfil** que te dice qué rellenar para que la IA tenga lo que necesita
 - 🔐 **Autenticación JWT**, token en el almacén seguro de Android y límite de intentos de login
-- 💸 **Gasto de IA controlado**: 10 usos por usuario y día y tope de tokens por llamada
+- 💸 **Gasto de IA controlado**: 3 usos al día en el plan gratis, 30 en Premium y tope de tokens por llamada
 - ♿ **Accesible**: roles, estados y etiquetas en botones, chips, campos y semáforo
 
 ---
@@ -243,7 +243,7 @@ Pruebas de extremo a extremo con Maestro en `mobile/.maestro` (login, candidatur
 
 - El modelo responde llamando a una herramienta con un esquema JSON fijo. La salida siempre tiene la misma forma.
 - El texto de la oferta va entre etiquetas y el prompt dice que es un dato, no instrucciones.
-- Límite de 10 usos de IA por usuario y día (hora de Madrid) y tope de tokens por llamada.
+- Límite de usos de IA por usuario y día (hora de Madrid): 3 en el plan gratis y 30 en Premium, y tope de tokens por llamada.
 - Modelo por defecto `claude-haiku-5-5`. Se cambia con `ANTHROPIC_MODELO`.
 
 ---
@@ -327,7 +327,11 @@ Cada riesgo, su medida y el test que lo cubre están en [seguridad](docs/segurid
 | `ANTHROPIC_API_KEY` | Para usar la IA | Clave de la API de Claude |
 | `ANTHROPIC_MODELO` | No | Modelo. Por defecto `claude-haiku-5-5` |
 | `ANTHROPIC_MAX_TOKENS` | No | Tope de tokens de salida por llamada. Por defecto 2048 |
-| `LIMITE_IA_DIARIO` | No | Usos de IA por usuario y día. Por defecto 10 |
+| `LIMITE_IA_GRATIS` | No | Usos de IA al día en el plan gratis. Por defecto 3 |
+| `LIMITE_IA_PREMIUM` | No | Usos de IA al día en Premium. Por defecto 30 |
+| `GOOGLE_PLAY_CREDENCIALES` | Para cobrar | JSON de la cuenta de servicio de Google Cloud en Base64. Vacío desactiva los pagos |
+| `GOOGLE_PLAY_PAQUETE` | No | Paquete Android. Por defecto `es.albertocll.luzverde` |
+| `GOOGLE_PLAY_PRODUCTO` | No | Id de la suscripción en Play Console. Por defecto `luzverde_premium` |
 
 En la app (se fijan al construir):
 

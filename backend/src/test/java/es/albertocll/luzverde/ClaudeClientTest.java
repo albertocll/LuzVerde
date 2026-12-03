@@ -38,7 +38,7 @@ class ClaudeClientTest {
     void preparar() {
         RestClient.Builder builder = RestClient.builder();
         servidor = MockRestServiceServer.bindTo(builder).build();
-        cliente = new ClaudeClient(new ClaudeProperties("clave-falsa", "modelo-x", 512, URL, 10), builder);
+        cliente = new ClaudeClient(new ClaudeProperties("clave-falsa", "modelo-x", 512, URL), builder);
     }
 
     @Test
@@ -96,7 +96,7 @@ class ClaudeClientTest {
 
     @Test
     void sinClaveNoLlamaANadie() {
-        ClaudeClient sinClave = new ClaudeClient(new ClaudeProperties("", "m", 10, URL, 10), RestClient.builder());
+        ClaudeClient sinClave = new ClaudeClient(new ClaudeProperties("", "m", 10, URL), RestClient.builder());
 
         assertThat(sinClave.configurado()).isFalse();
         assertThatThrownBy(() -> sinClave.llamarHerramienta("s", "m", "h", "d", ESQUEMA))

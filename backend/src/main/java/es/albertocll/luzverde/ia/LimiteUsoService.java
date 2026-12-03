@@ -1,5 +1,7 @@
 package es.albertocll.luzverde.ia;
 
+import es.albertocll.luzverde.plan.Plan;
+import es.albertocll.luzverde.plan.PlanService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -14,8 +16,9 @@ import java.time.ZoneId;
 /**
  * Límite de usos de IA por día natural (hora de Madrid).
  *
- * <p>Hay dos topes. Uno por usuario, que comparten las evaluaciones y los CV. Y otro para todo el
- * servidor, que frena la factura de Anthropic si alguien crea muchas cuentas.</p>
+ * <p>Hay dos topes. Uno por usuario, que depende de su plan (gratis o Premium) y comparten las
+ * evaluaciones y los CV. Y otro para todo el servidor, que frena la factura de Anthropic si alguien
+ * crea muchas cuentas.</p>
  */
 @Service
 public class LimiteUsoService {
@@ -25,15 +28,15 @@ public class LimiteUsoService {
     private static final long CANDADO = 7_340_001L;
 
     private final UsoIaRepository usos;
-    private final ClaudeProperties propiedades;
+    private final PlanService planes;
     private final Clock reloj;
     private final JdbcTemplate jdbc;
     private final int limiteGlobalDiario;
 
-    public LimiteUsoService(UsoIaRepository usos, ClaudeProperties propiedades, Clock reloj, JdbcTemplate jdbc,
+    public LimiteUsoService(UsoIaRepository usos, PlanService planes, Clock reloj, JdbcTemplate jdbc,
                             @Value("${luzverde.claude.limite-global-diario:300}") int limiteGlobalDiario) {
         this.usos = usos;
-        this.propiedades = propiedades;
+        this.planes = planes;
         this.reloj = reloj;
         this.jdbc = jdbc;
         this.limiteGlobalDiario = limiteGlobalDiario;
@@ -44,13 +47,16 @@ public class LimiteUsoService {
      * aunque luego la llamada a la IA falle: el gasto ya se habrá producido.
      *
      * <p>Sin el candado, varias peticiones a la vez leerían el mismo contador antes de que ninguna
-     * apuntase su uso, y todas pasarían. El candado se suelta solo al cerrar la transacción.</p>
+     * apuntase su uso, y todas pasarían. El candado se suelta solo al cerrar la transacción. El plan
+     * se mira antes de cogerlo, porque puede tener que preguntar a Google Play.</p>
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void consumir(Long usuarioId, String tipo) {
+        Plan plan = planes.plan(usuarioId);
+        int limite = planes.limiteDiario(plan);
         jdbc.queryForList("SELECT pg_advisory_xact_lock(?)", CANDADO);
-        if (usadosHoy(usuarioId) >= propiedades.limiteDiario()) {
-            throw new LimiteSuperadoException(propiedades.limiteDiario());
+        if (usadosHoy(usuarioId) >= limite) {
+            throw new LimiteSuperadoException(limite, plan);
         }
         if (usos.countByCreadoEnGreaterThanEqual(inicioDelDia()) >= limiteGlobalDiario) {
             throw new IaSaturadaException();
@@ -63,8 +69,9 @@ public class LimiteUsoService {
         return usos.countByUsuarioIdAndCreadoEnGreaterThanEqual(usuarioId, inicioDelDia());
     }
 
-    public int limiteDiario() {
-        return propiedades.limiteDiario();
+    @Transactional
+    public long restantesHoy(Long usuarioId) {
+        return Math.max(0, planes.limiteDiario(planes.plan(usuarioId)) - usadosHoy(usuarioId));
     }
 
     private Instant inicioDelDia() {

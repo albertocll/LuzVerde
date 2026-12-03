@@ -30,6 +30,7 @@ Paquetes de `es.albertocll.luzverde`:
 | `candidatura` | CRUD de candidaturas, filtradas siempre por el usuario del token |
 | `perfil` | Perfil profesional: stack con niveles, experiencia, formación, proyectos, idiomas |
 | `ia` | Cliente de la API de Claude, límite diario de uso y utilidades para leer su salida |
+| `plan` | Plan gratis y Premium, comprobación de compras con la API de Google Play |
 | `evaluacion` | Evaluador de ofertas con semáforo |
 | `cv` | Generador de CV en PDF y DOCX, carta y `GuardianVeracidad` |
 | `error` | Traducción de excepciones a respuestas `ProblemDetail` en español |

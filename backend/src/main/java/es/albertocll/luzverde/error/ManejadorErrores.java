@@ -5,6 +5,10 @@ import es.albertocll.luzverde.ia.IaException;
 import es.albertocll.luzverde.ia.IaNoConfiguradaException;
 import es.albertocll.luzverde.ia.IaSaturadaException;
 import es.albertocll.luzverde.ia.LimiteSuperadoException;
+import es.albertocll.luzverde.plan.CompraDeOtraCuentaException;
+import es.albertocll.luzverde.plan.CompraNoValidaException;
+import es.albertocll.luzverde.plan.GooglePlayException;
+import es.albertocll.luzverde.plan.PagosNoConfiguradosException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -42,7 +46,31 @@ public class ManejadorErrores {
 
     @ExceptionHandler(LimiteSuperadoException.class)
     public ProblemDetail limite(LimiteSuperadoException e) {
-        return problema(HttpStatus.TOO_MANY_REQUESTS, "AI_DAILY_LIMIT", e.getMessage());
+        ProblemDetail problema = problema(HttpStatus.TOO_MANY_REQUESTS, "AI_DAILY_LIMIT", e.getMessage());
+        problema.setProperty("plan", e.getPlan());
+        return problema;
+    }
+
+    @ExceptionHandler(CompraNoValidaException.class)
+    public ProblemDetail compraNoValida(CompraNoValidaException e) {
+        return problema(HttpStatus.BAD_REQUEST, "PURCHASE_INVALID", e.getMessage());
+    }
+
+    @ExceptionHandler(CompraDeOtraCuentaException.class)
+    public ProblemDetail compraDeOtraCuenta(CompraDeOtraCuentaException e) {
+        return problema(HttpStatus.CONFLICT, "PURCHASE_OTHER_ACCOUNT", e.getMessage());
+    }
+
+    @ExceptionHandler(PagosNoConfiguradosException.class)
+    public ProblemDetail pagosNoConfigurados(PagosNoConfiguradosException e) {
+        return problema(HttpStatus.SERVICE_UNAVAILABLE, "BILLING_NOT_CONFIGURED", e.getMessage());
+    }
+
+    @ExceptionHandler(GooglePlayException.class)
+    public ProblemDetail googlePlay(GooglePlayException e) {
+        log.warn("Fallo con Google Play: {}", e.getMessage());
+        return problema(HttpStatus.BAD_GATEWAY, "BILLING_FAILED",
+                "No se ha podido comprobar la compra con Google Play. Inténtalo de nuevo en unos minutos.");
     }
 
     @ExceptionHandler(IaSaturadaException.class)

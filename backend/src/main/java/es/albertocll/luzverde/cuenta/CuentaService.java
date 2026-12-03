@@ -6,6 +6,7 @@ import es.albertocll.luzverde.cv.CvRepository;
 import es.albertocll.luzverde.evaluacion.EvaluacionRepository;
 import es.albertocll.luzverde.ia.UsoIaRepository;
 import es.albertocll.luzverde.perfil.PerfilRepository;
+import es.albertocll.luzverde.plan.SuscripcionRepository;
 import es.albertocll.luzverde.error.NoEncontradoException;
 import es.albertocll.luzverde.perfil.PerfilService;
 import es.albertocll.luzverde.usuario.Usuario;
@@ -28,18 +29,20 @@ public class CuentaService {
     private final EvaluacionRepository evaluaciones;
     private final CvRepository cvs;
     private final UsoIaRepository usosIa;
+    private final SuscripcionRepository suscripciones;
     private final PerfilService perfilService;
     private final Clock reloj;
 
     public CuentaService(UsuarioRepository usuarios, PerfilRepository perfiles, CandidaturaRepository candidaturas,
                          EvaluacionRepository evaluaciones, CvRepository cvs, UsoIaRepository usosIa,
-                         PerfilService perfilService, Clock reloj) {
+                         SuscripcionRepository suscripciones, PerfilService perfilService, Clock reloj) {
         this.usuarios = usuarios;
         this.perfiles = perfiles;
         this.candidaturas = candidaturas;
         this.evaluaciones = evaluaciones;
         this.cvs = cvs;
         this.usosIa = usosIa;
+        this.suscripciones = suscripciones;
         this.perfilService = perfilService;
         this.reloj = reloj;
     }
@@ -66,7 +69,10 @@ public class CuentaService {
                         .toList(),
                 usosIa.findByUsuarioIdOrderByCreadoEnDesc(usuarioId).stream()
                         .map(u -> new Exportacion.UsoIa(u.getTipo(), u.getCreadoEn()))
-                        .toList());
+                        .toList(),
+                suscripciones.findByUsuarioId(usuarioId)
+                        .map(su -> new Exportacion.SuscripcionPremium(su.getProductoId(), su.getEstado(), su.getCaducaEn()))
+                        .orElse(null));
     }
 
     @Transactional
@@ -75,6 +81,8 @@ public class CuentaService {
         evaluaciones.deleteByUsuarioId(usuarioId);
         candidaturas.deleteByUsuarioId(usuarioId);
         usosIa.deleteByUsuarioId(usuarioId);
+        // Borrar la cuenta no cancela el cobro en Google Play: eso lo hace el usuario en Play Store.
+        suscripciones.deleteByUsuarioId(usuarioId);
         perfiles.findByUsuarioId(usuarioId).ifPresent(perfiles::delete);
         usuarios.deleteById(usuarioId);
     }

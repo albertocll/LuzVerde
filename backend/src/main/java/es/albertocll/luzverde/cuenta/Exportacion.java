@@ -18,7 +18,8 @@ public record Exportacion(
         List<CandidaturaResponse> candidaturas,
         List<EvaluacionCompleta> evaluaciones,
         List<CvGenerado> cvs,
-        List<UsoIa> usosIa) {
+        List<UsoIa> usosIa,
+        SuscripcionPremium suscripcion) {
 
     public record Cuenta(String email, String nombre, Instant creadaEn) {
     }
@@ -51,5 +52,9 @@ public record Exportacion(
     }
 
     public record UsoIa(String tipo, Instant creadoEn) {
+    }
+
+    /** Sin el token de compra: es un dato interno entre el servidor y Google Play. */
+    public record SuscripcionPremium(String productoId, String estado, Instant caducaEn) {
     }
 }
