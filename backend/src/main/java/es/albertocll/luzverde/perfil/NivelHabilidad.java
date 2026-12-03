@@ -1,6 +1,6 @@
 package es.albertocll.luzverde.perfil;
 
-public enum NivelTecnologia {
+public enum NivelHabilidad {
     SOLIDO,
     MEDIO,
     SIN_TOCAR

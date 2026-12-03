@@ -6,7 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * Un proyecto propio. tecnologias es texto libre separado por comas.
+ * Un proyecto o logro propio: una app, un evento organizado, una mejora en el trabajo, un voluntariado.
+ * herramientas es texto libre separado por comas.
  */
 @Embeddable
 public class Proyecto {
@@ -25,8 +26,8 @@ public class Proyecto {
     private String enlace;
 
     @Size(max = 500)
-    @Column(name = "tecnologias", length = 500)
-    private String tecnologias;
+    @Column(name = "herramientas", length = 500)
+    private String herramientas;
 
     public String getNombre() {
         return nombre;
@@ -52,11 +53,11 @@ public class Proyecto {
         this.enlace = enlace;
     }
 
-    public String getTecnologias() {
-        return tecnologias;
+    public String getHerramientas() {
+        return herramientas;
     }
 
-    public void setTecnologias(String tecnologias) {
-        this.tecnologias = tecnologias;
+    public void setHerramientas(String herramientas) {
+        this.herramientas = herramientas;
     }
 }

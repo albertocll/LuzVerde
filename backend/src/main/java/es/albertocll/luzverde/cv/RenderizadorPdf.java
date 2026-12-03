@@ -52,17 +52,23 @@ public class RenderizadorPdf {
                 seccion(documento, "Perfil");
                 documento.add(parrafo(cv.resumen(), NORMAL, 0, 0));
             }
-            if (!cv.tecnologias().isEmpty()) {
-                seccion(documento, "Tecnologías");
-                documento.add(parrafo(String.join(", ", cv.tecnologias()), NORMAL, 0, 0));
+            if (!cv.habilidades().isEmpty()) {
+                seccion(documento, "Habilidades");
+                documento.add(parrafo(String.join(", ", cv.habilidades()), NORMAL, 0, 0));
             }
             apartados(documento, "Experiencia", cv.experiencias());
-            apartados(documento, "Proyectos", cv.proyectos());
+            apartados(documento, "Proyectos y logros", cv.proyectos());
             apartados(documento, "Formación", cv.formacion());
             if (!cv.idiomas().isEmpty()) {
                 seccion(documento, "Idiomas");
                 for (String idioma : cv.idiomas()) {
                     documento.add(parrafo(idioma, NORMAL, 0, 0));
+                }
+            }
+            if (!cv.otrosDatos().isEmpty()) {
+                seccion(documento, "Otros datos");
+                for (String dato : cv.otrosDatos()) {
+                    documento.add(parrafo(dato, NORMAL, 0, 0));
                 }
             }
         } catch (DocumentException e) {

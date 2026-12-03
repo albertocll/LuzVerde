@@ -32,16 +32,20 @@ public class RenderizadorDocx {
                 seccion(doc, "Perfil");
                 linea(doc, cv.resumen(), 10, false, false, 0);
             }
-            if (!cv.tecnologias().isEmpty()) {
-                seccion(doc, "Tecnologías");
-                linea(doc, String.join(", ", cv.tecnologias()), 10, false, false, 0);
+            if (!cv.habilidades().isEmpty()) {
+                seccion(doc, "Habilidades");
+                linea(doc, String.join(", ", cv.habilidades()), 10, false, false, 0);
             }
             apartados(doc, "Experiencia", cv.experiencias());
-            apartados(doc, "Proyectos", cv.proyectos());
+            apartados(doc, "Proyectos y logros", cv.proyectos());
             apartados(doc, "Formación", cv.formacion());
             if (!cv.idiomas().isEmpty()) {
                 seccion(doc, "Idiomas");
                 cv.idiomas().forEach(i -> linea(doc, i, 10, false, false, 0));
+            }
+            if (!cv.otrosDatos().isEmpty()) {
+                seccion(doc, "Otros datos");
+                cv.otrosDatos().forEach(d -> linea(doc, d, 10, false, false, 0));
             }
 
             doc.write(salida);

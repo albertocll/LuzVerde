@@ -1,8 +1,8 @@
 package es.albertocll.luzverde.cv;
 
-import es.albertocll.luzverde.perfil.NivelTecnologia;
+import es.albertocll.luzverde.perfil.NivelHabilidad;
 import es.albertocll.luzverde.perfil.PerfilDto;
-import es.albertocll.luzverde.perfil.TecnologiaPerfil;
+import es.albertocll.luzverde.perfil.HabilidadPerfil;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,30 +18,30 @@ import java.util.regex.Pattern;
 /**
  * Aplica la regla dura del generador de CV: nada que no esté en el perfil.
  *
- * <p>No se fía del modelo. Calcula qué tecnologías puede nombrar el CV (las del perfil con nivel
+ * <p>No se fía del modelo. Calcula qué habilidades puede nombrar el CV (las del perfil con nivel
  * sólido o medio, más las que aparecen en lo que el propio usuario ha escrito) y quita cualquier
  * frase que nombre otra. Lo que se quita pasa a la lista de huecos.</p>
  */
 public class GuardianVeracidad {
 
-    private final Map<String, String> tecnologiasReales = new LinkedHashMap<>();
+    private final Map<String, String> habilidadesReales = new LinkedHashMap<>();
     private final Set<String> sinTocar = new LinkedHashSet<>();
     private final String textoDelUsuario;
     private final Set<String> prohibidas = new LinkedHashSet<>();
 
     /**
      * @param perfil          perfil del usuario
-     * @param mencionadas     tecnologías que salen en la oferta o que el modelo ha querido usar
+     * @param mencionadas     habilidades, herramientas o carnés que salen en la oferta o que el modelo ha querido usar
      */
     public GuardianVeracidad(PerfilDto perfil, Collection<String> mencionadas) {
-        for (TecnologiaPerfil t : nulos(perfil.tecnologias())) {
+        for (HabilidadPerfil t : nulos(perfil.habilidades())) {
             if (t.getNombre() == null || t.getNombre().isBlank()) {
                 continue;
             }
-            if (t.getNivel() == NivelTecnologia.SIN_TOCAR) {
+            if (t.getNivel() == NivelHabilidad.SIN_TOCAR) {
                 sinTocar.add(clave(t.getNombre()));
             } else {
-                tecnologiasReales.putIfAbsent(clave(t.getNombre()), t.getNombre().trim());
+                habilidadesReales.putIfAbsent(clave(t.getNombre()), t.getNombre().trim());
             }
         }
 
@@ -49,14 +49,27 @@ public class GuardianVeracidad {
         nulos(perfil.experiencias()).forEach(e -> texto.append(' ').append(e.getPuesto())
                 .append(' ').append(e.getDescripcion()));
         nulos(perfil.proyectos()).forEach(p -> texto.append(' ').append(p.getNombre())
-                .append(' ').append(p.getDescripcion()).append(' ').append(p.getTecnologias()));
+                .append(' ').append(p.getDescripcion()).append(' ').append(p.getHerramientas()));
         nulos(perfil.formaciones()).forEach(f -> texto.append(' ').append(f.getTitulo()));
+        nulos(perfil.idiomas()).forEach(i -> texto.append(' ').append(i.getNombre()));
+        // Si tiene carné, la oferta puede nombrarlo de varias formas: "carnet B", "permiso de conducir B"...
+        if (perfil.carnetConducir() != null) {
+            for (String forma : List.of("carnet", "carné", "carnet de conducir", "carné de conducir", "permiso de conducir")) {
+                texto.append(" | ").append(forma);
+                for (String clase : perfil.carnetConducir().split("[,;/ ]+")) {
+                    texto.append(" | ").append(forma).append(' ').append(clase);
+                }
+            }
+        }
+        if (Boolean.TRUE.equals(perfil.vehiculoPropio())) {
+            texto.append(" | vehículo propio | coche propio");
+        }
         this.textoDelUsuario = texto.toString();
 
         List<String> candidatas = new ArrayList<>(mencionadas);
-        nulos(perfil.tecnologias()).stream()
-                .filter(t -> t.getNivel() == NivelTecnologia.SIN_TOCAR)
-                .map(TecnologiaPerfil::getNombre)
+        nulos(perfil.habilidades()).stream()
+                .filter(t -> t.getNivel() == NivelHabilidad.SIN_TOCAR)
+                .map(HabilidadPerfil::getNombre)
                 .forEach(candidatas::add);
 
         for (String candidata : candidatas) {
@@ -66,46 +79,46 @@ public class GuardianVeracidad {
         }
     }
 
-    /** True si el usuario tiene esta tecnología o la ha escrito él mismo en su perfil. */
-    public boolean permitida(String tecnologia) {
+    /** True si el usuario tiene esta habilidad o la ha escrito él mismo en su perfil. */
+    public boolean permitida(String habilidad) {
         // Si el usuario la marcó como "sin tocar", no vale aunque aparezca en su texto.
-        return tecnologiasReales.containsKey(clave(tecnologia))
-                || (contiene(textoDelUsuario, tecnologia) && !marcadaSinTocar(tecnologia));
+        return habilidadesReales.containsKey(clave(habilidad))
+                || (contiene(textoDelUsuario, habilidad) && !marcadaSinTocar(habilidad));
     }
 
-    private boolean marcadaSinTocar(String tecnologia) {
-        return sinTocar.contains(clave(tecnologia));
+    private boolean marcadaSinTocar(String habilidad) {
+        return sinTocar.contains(clave(habilidad));
     }
 
-    /** Tecnologías del CV: primero las que eligió el modelo, en su orden, y luego el resto de las reales. */
-    public List<String> tecnologias(List<String> elegidasPorElModelo) {
+    /** Habilidades del CV: primero las que eligió el modelo, en su orden, y luego el resto de las reales. */
+    public List<String> habilidades(List<String> elegidasPorElModelo) {
         Set<String> resultado = new LinkedHashSet<>();
         for (String elegida : elegidasPorElModelo) {
-            String real = tecnologiasReales.get(clave(elegida));
+            String real = habilidadesReales.get(clave(elegida));
             if (real != null) {
                 resultado.add(real);
             }
         }
-        resultado.addAll(tecnologiasReales.values());
+        resultado.addAll(habilidadesReales.values());
         return List.copyOf(resultado);
     }
 
-    /** Huecos: los que dio el modelo más las tecnologías prohibidas que pide la oferta. */
-    public List<String> huecos(List<String> delModelo, List<String> tecnologiasOferta) {
+    /** Huecos: los que dio el modelo más las habilidades prohibidas que pide la oferta. */
+    public List<String> huecos(List<String> delModelo, List<String> habilidadesOferta) {
         Map<String, String> resultado = new LinkedHashMap<>();
         for (String hueco : delModelo) {
             resultado.putIfAbsent(clave(hueco), hueco);
         }
-        for (String tecnologia : tecnologiasOferta) {
-            if (prohibidas.contains(tecnologia.trim()) && resultado.keySet().stream()
-                    .noneMatch(h -> contiene(h, tecnologia))) {
-                resultado.putIfAbsent(clave(tecnologia), tecnologia.trim());
+        for (String habilidad : habilidadesOferta) {
+            if (prohibidas.contains(habilidad.trim()) && resultado.keySet().stream()
+                    .noneMatch(h -> contiene(h, habilidad))) {
+                resultado.putIfAbsent(clave(habilidad), habilidad.trim());
             }
         }
         return List.copyOf(resultado.values());
     }
 
-    /** Devuelve el texto sin las frases que nombran tecnologías prohibidas, o null si no queda nada. */
+    /** Devuelve el texto sin las frases que nombran habilidades prohibidas, o null si no queda nada. */
     public String limpiar(String texto) {
         if (texto == null || texto.isBlank()) {
             return null;

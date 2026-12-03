@@ -31,7 +31,7 @@ public class Perfil {
     @JoinColumn(name = "usuario_id", nullable = false, unique = true)
     private Usuario usuario;
 
-    /** Línea bajo el nombre en el CV, por ejemplo "Desarrollador full stack junior". */
+    /** Línea bajo el nombre en el CV, por ejemplo "Camarera con 3 años en sala" o "Desarrollador Java junior". */
     @Column(length = 150)
     private String titular;
 
@@ -41,8 +41,9 @@ public class Perfil {
     @Column(length = 200)
     private String linkedin;
 
+    /** Web, portfolio o perfil profesional (GitHub, Behance, una web propia...). */
     @Column(length = 200)
-    private String github;
+    private String web;
 
     /** Salario mínimo aceptable, en euros brutos al año. */
     @Column(name = "salario_minimo")
@@ -55,10 +56,21 @@ public class Perfil {
     @Column(length = 150)
     private String ubicacion;
 
+    /** Turnos, fines de semana, jornada o fecha de incorporación, en texto libre. */
+    @Column(length = 300)
+    private String disponibilidad;
+
+    /** Permisos de conducir, por ejemplo "B" o "B, C1". */
+    @Column(name = "carnet_conducir", length = 30)
+    private String carnetConducir;
+
+    @Column(name = "vehiculo_propio")
+    private Boolean vehiculoPropio;
+
     @ElementCollection
-    @CollectionTable(name = "perfil_tecnologias", joinColumns = @JoinColumn(name = "perfil_id"))
+    @CollectionTable(name = "perfil_habilidades", joinColumns = @JoinColumn(name = "perfil_id"))
     @OrderColumn(name = "orden")
-    private List<TecnologiaPerfil> tecnologias = new ArrayList<>();
+    private List<HabilidadPerfil> habilidades = new ArrayList<>();
 
     @ElementCollection
     @CollectionTable(name = "perfil_experiencias", joinColumns = @JoinColumn(name = "perfil_id"))
@@ -119,12 +131,12 @@ public class Perfil {
         this.linkedin = linkedin;
     }
 
-    public String getGithub() {
-        return github;
+    public String getWeb() {
+        return web;
     }
 
-    public void setGithub(String github) {
-        this.github = github;
+    public void setWeb(String web) {
+        this.web = web;
     }
 
     public Integer getSalarioMinimo() {
@@ -151,8 +163,32 @@ public class Perfil {
         this.ubicacion = ubicacion;
     }
 
-    public List<TecnologiaPerfil> getTecnologias() {
-        return tecnologias;
+    public String getDisponibilidad() {
+        return disponibilidad;
+    }
+
+    public void setDisponibilidad(String disponibilidad) {
+        this.disponibilidad = disponibilidad;
+    }
+
+    public String getCarnetConducir() {
+        return carnetConducir;
+    }
+
+    public void setCarnetConducir(String carnetConducir) {
+        this.carnetConducir = carnetConducir;
+    }
+
+    public Boolean getVehiculoPropio() {
+        return vehiculoPropio;
+    }
+
+    public void setVehiculoPropio(Boolean vehiculoPropio) {
+        this.vehiculoPropio = vehiculoPropio;
+    }
+
+    public List<HabilidadPerfil> getHabilidades() {
+        return habilidades;
     }
 
     public List<Experiencia> getExperiencias() {

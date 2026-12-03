@@ -22,7 +22,7 @@ public record PerfilDto(
         String linkedin,
 
         @Size(max = 200)
-        String github,
+        String web,
 
         @Min(value = 0, message = "El salario no puede ser negativo")
         @Max(value = 1_000_000)
@@ -33,14 +33,22 @@ public record PerfilDto(
         @Size(max = 150)
         String ubicacion,
 
-        @Size(max = 100) List<@Valid TecnologiaPerfil> tecnologias,
+        @Size(max = 300)
+        String disponibilidad,
+
+        @Size(max = 30)
+        String carnetConducir,
+
+        Boolean vehiculoPropio,
+
+        @Size(max = 100) List<@Valid HabilidadPerfil> habilidades,
         @Size(max = 30) List<@Valid Experiencia> experiencias,
         @Size(max = 30) List<@Valid Formacion> formaciones,
         @Size(max = 30) List<@Valid Proyecto> proyectos,
         @Size(max = 20) List<@Valid Idioma> idiomas) {
 
     static PerfilDto vacio() {
-        return new PerfilDto(null, null, null, null, null, null, null, List.of(), List.of(), List.of(), List.of(), List.of());
+        return new PerfilDto(null, null, null, null, null, null, null, null, null, null, List.of(), List.of(), List.of(), List.of(), List.of());
     }
 
     static PerfilDto de(Perfil p) {
@@ -48,11 +56,14 @@ public record PerfilDto(
                 p.getTitular(),
                 p.getTelefono(),
                 p.getLinkedin(),
-                p.getGithub(),
+                p.getWeb(),
                 p.getSalarioMinimo(),
                 p.getModalidad(),
                 p.getUbicacion(),
-                List.copyOf(p.getTecnologias()),
+                p.getDisponibilidad(),
+                p.getCarnetConducir(),
+                p.getVehiculoPropio(),
+                List.copyOf(p.getHabilidades()),
                 List.copyOf(p.getExperiencias()),
                 List.copyOf(p.getFormaciones()),
                 List.copyOf(p.getProyectos()),

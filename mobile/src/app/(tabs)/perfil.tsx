@@ -10,9 +10,9 @@ import { cargarUrlServidor, guardarUrlServidor, SERVIDOR_EDITABLE } from '@/conf
 import { esMesValido, oNull } from '@/formato';
 import { calcularProgreso } from '@/progresoPerfil';
 import { color, espacio, radio, texto } from '@/tema';
-import type { Experiencia, Formacion, Idioma, Modalidad, NivelTecnologia, Perfil, Proyecto } from '@/tipos';
+import type { Experiencia, Formacion, Idioma, Modalidad, NivelHabilidad, Perfil, Proyecto } from '@/tipos';
 
-const NIVELES: { valor: NivelTecnologia; nombre: string; color: string; fondo: string }[] = [
+const NIVELES: { valor: NivelHabilidad; nombre: string; color: string; fondo: string }[] = [
   { valor: 'SOLIDO', nombre: 'Sólido', color: color.primario, fondo: color.primarioClaro },
   { valor: 'MEDIO', nombre: 'Medio', color: color.ambar, fondo: color.ambarClaro },
   { valor: 'SIN_TOCAR', nombre: 'Sin tocar', color: color.gris, fondo: color.grisClaro },
@@ -28,11 +28,14 @@ const VACIO: Perfil = {
   titular: null,
   telefono: null,
   linkedin: null,
-  github: null,
+  web: null,
   salarioMinimo: null,
   modalidad: null,
   ubicacion: null,
-  tecnologias: [],
+  disponibilidad: null,
+  carnetConducir: null,
+  vehiculoPropio: null,
+  habilidades: [],
   experiencias: [],
   formaciones: [],
   proyectos: [],
@@ -43,7 +46,7 @@ export default function PantallaPerfil() {
   const { sesion, salir, borrarCuenta } = useAuth();
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [salario, setSalario] = useState('');
-  const [nuevaTec, setNuevaTec] = useState('');
+  const [nuevaHab, setNuevaHab] = useState('');
   const [url, setUrl] = useState('');
   const [guardando, setGuardando] = useState(false);
   const [guardado, setGuardado] = useState(false);
@@ -96,14 +99,14 @@ export default function PantallaPerfil() {
     cambiar({ [clave]: lista } as Partial<Perfil>);
   }
 
-  const anadirTecnologia = () => {
-    const nombre = nuevaTec.trim();
-    if (!nombre || perfil.tecnologias.some((t) => t.nombre.toLowerCase() === nombre.toLowerCase())) {
-      setNuevaTec('');
+  const anadirHabilidad = () => {
+    const nombre = nuevaHab.trim();
+    if (!nombre || perfil.habilidades.some((h) => h.nombre.toLowerCase() === nombre.toLowerCase())) {
+      setNuevaHab('');
       return;
     }
-    cambiar({ tecnologias: [...perfil.tecnologias, { nombre, nivel: 'MEDIO' }] });
-    setNuevaTec('');
+    cambiar({ habilidades: [...perfil.habilidades, { nombre, nivel: 'MEDIO' }] });
+    setNuevaHab('');
   };
 
   const validar = (): string | null => {
@@ -117,7 +120,7 @@ export default function PantallaPerfil() {
       if ((f.inicio && !esMesValido(f.inicio)) || (f.fin && !esMesValido(f.fin)))
         return 'Las fechas de formación van en formato AAAA-MM.';
     }
-    if (perfil.proyectos.some((p) => !p.nombre.trim())) return 'Cada proyecto necesita un nombre.';
+    if (perfil.proyectos.some((p) => !p.nombre.trim())) return 'Cada proyecto o logro necesita un nombre.';
     if (perfil.idiomas.some((i) => !i.nombre.trim())) return 'Cada idioma necesita un nombre.';
     if (salario && !/^\d+$/.test(salario.replace(/\./g, ''))) return 'El salario va en euros brutos al año, solo números.';
     return null;
@@ -136,8 +139,10 @@ export default function PantallaPerfil() {
       titular: oNull(perfil.titular),
       telefono: oNull(perfil.telefono),
       linkedin: oNull(perfil.linkedin),
-      github: oNull(perfil.github),
+      web: oNull(perfil.web),
       ubicacion: oNull(perfil.ubicacion),
+      disponibilidad: oNull(perfil.disponibilidad),
+      carnetConducir: oNull(perfil.carnetConducir),
       salarioMinimo: salario ? Number(salario.replace(/\./g, '')) : null,
       experiencias: perfil.experiencias.map((e) => ({ ...e, fin: oNull(e.fin), descripcion: oNull(e.descripcion) })),
       formaciones: perfil.formaciones.map((f) => ({ ...f, centro: oNull(f.centro), inicio: oNull(f.inicio), fin: oNull(f.fin) })),
@@ -145,7 +150,7 @@ export default function PantallaPerfil() {
         ...p,
         descripcion: oNull(p.descripcion),
         enlace: oNull(p.enlace),
-        tecnologias: oNull(p.tecnologias),
+        herramientas: oNull(p.herramientas),
       })),
       idiomas: perfil.idiomas.map((i) => ({ ...i, nivel: oNull(i.nivel) })),
     };
@@ -230,11 +235,17 @@ export default function PantallaPerfil() {
       <AvisoError mensaje={error} />
 
       <Seccion titulo="Datos">
-        <Campo etiqueta="Titular del CV" value={perfil.titular ?? ''} onChangeText={(v) => cambiar({ titular: v })} placeholder="Desarrollador full stack junior" />
+        <Campo etiqueta="Titular del CV" value={perfil.titular ?? ''} onChangeText={(v) => cambiar({ titular: v })} placeholder="Camarera con 3 años en sala" />
         <Campo etiqueta="Ubicación" value={perfil.ubicacion ?? ''} onChangeText={(v) => cambiar({ ubicacion: v })} placeholder="Sevilla" />
         <Campo etiqueta="Teléfono" value={perfil.telefono ?? ''} onChangeText={(v) => cambiar({ telefono: v })} keyboardType="phone-pad" />
         <Campo etiqueta="LinkedIn" value={perfil.linkedin ?? ''} onChangeText={(v) => cambiar({ linkedin: v })} autoCapitalize="none" placeholder="linkedin.com/in/..." />
-        <Campo etiqueta="GitHub" value={perfil.github ?? ''} onChangeText={(v) => cambiar({ github: v })} autoCapitalize="none" placeholder="github.com/..." />
+        <Campo
+          etiqueta="Web o portfolio (opcional)"
+          value={perfil.web ?? ''}
+          onChangeText={(v) => cambiar({ web: v })}
+          autoCapitalize="none"
+          placeholder="Tu web, GitHub, Behance..."
+        />
       </Seccion>
 
       <Seccion titulo="Lo que buscas">
@@ -259,11 +270,40 @@ export default function PantallaPerfil() {
             />
           ))}
         </View>
+        <View style={{ height: espacio.m }} />
+        <Campo
+          etiqueta="Disponibilidad"
+          value={perfil.disponibilidad ?? ''}
+          onChangeText={(v) => cambiar({ disponibilidad: v })}
+          placeholder="Turnos, fines de semana, incorporación inmediata..."
+        />
+        <Campo
+          etiqueta="Carné de conducir"
+          value={perfil.carnetConducir ?? ''}
+          onChangeText={(v) => cambiar({ carnetConducir: v })}
+          autoCapitalize="characters"
+          placeholder="B"
+          ayuda="Vacío si no tienes. Varios separados por comas: B, C1."
+        />
+        <Text style={[texto.etiqueta, { marginBottom: espacio.s }]}>Vehículo propio</Text>
+        <View style={estilos.chips}>
+          {[
+            { valor: true, nombre: 'Sí' },
+            { valor: false, nombre: 'No' },
+          ].map((o) => (
+            <Chip
+              key={o.nombre}
+              texto={o.nombre}
+              activo={perfil.vehiculoPropio === o.valor}
+              alPulsar={() => cambiar({ vehiculoPropio: perfil.vehiculoPropio === o.valor ? null : o.valor })}
+            />
+          ))}
+        </View>
       </Seccion>
 
-      <Seccion titulo="Stack">
+      <Seccion titulo="Habilidades">
         <View style={{ gap: espacio.s }}>
-          {perfil.tecnologias.map((t, i) => (
+          {perfil.habilidades.map((t, i) => (
             <View key={`${t.nombre}-${i}`} style={estilos.tec}>
               <Text style={[texto.cuerpo, { fontWeight: '700', flex: 1 }]}>{t.nombre}</Text>
               <View style={{ flexDirection: 'row', gap: 4 }}>
@@ -275,28 +315,28 @@ export default function PantallaPerfil() {
                     colorActivo={n.color}
                     fondoActivo={n.fondo}
                     alPulsar={() => {
-                      const tecnologias = [...perfil.tecnologias];
-                      tecnologias[i] = { ...t, nivel: n.valor };
-                      cambiar({ tecnologias });
+                      const habilidades = [...perfil.habilidades];
+                      habilidades[i] = { ...t, nivel: n.valor };
+                      cambiar({ habilidades });
                     }}
                   />
                 ))}
               </View>
-              <BotonIcono icono="close" etiqueta={`Quitar ${t.nombre}`} alPulsar={() => quitar('tecnologias', i)} colorIcono={color.textoTenue} />
+              <BotonIcono icono="close" etiqueta={`Quitar ${t.nombre}`} alPulsar={() => quitar('habilidades', i)} colorIcono={color.textoTenue} />
             </View>
           ))}
         </View>
         <View style={estilos.nuevaTec}>
           <TextInput
-            value={nuevaTec}
-            onChangeText={setNuevaTec}
-            placeholder="Añadir tecnología (Java, React...)"
+            value={nuevaHab}
+            onChangeText={setNuevaHab}
+            placeholder="Añadir habilidad (atención al cliente, Excel, Java...)"
             placeholderTextColor={color.textoTenue}
             style={estilos.inputTec}
-            onSubmitEditing={anadirTecnologia}
+            onSubmitEditing={anadirHabilidad}
             returnKeyType="done"
           />
-          <BotonIcono icono="add" etiqueta="Añadir tecnología" alPulsar={anadirTecnologia} colorIcono={color.primario} />
+          <BotonIcono icono="add" etiqueta="Añadir habilidad" alPulsar={anadirHabilidad} colorIcono={color.primario} />
         </View>
       </Seccion>
 
@@ -319,15 +359,15 @@ export default function PantallaPerfil() {
               value={e.descripcion ?? ''}
               multiline
               onChangeText={(v) => editarLista('experiencias', i, { descripcion: v })}
-              placeholder="Una frase por tarea. Con datos reales."
+              placeholder="Una frase por tarea. Con datos reales: mesas, clientes, pedidos..."
             />
           </Elemento>
         ))}
       </SeccionLista>
 
       <SeccionLista
-        titulo="Proyectos"
-        alAnadir={() => cambiar({ proyectos: [...perfil.proyectos, { nombre: '', descripcion: null, enlace: null, tecnologias: null }] })}
+        titulo="Proyectos y logros"
+        alAnadir={() => cambiar({ proyectos: [...perfil.proyectos, { nombre: '', descripcion: null, enlace: null, herramientas: null }] })}
       >
         {perfil.proyectos.map((p: Proyecto, i) => (
           <Elemento key={i} alQuitar={() => quitar('proyectos', i)}>
@@ -339,17 +379,17 @@ export default function PantallaPerfil() {
               onChangeText={(v) => editarLista('proyectos', i, { descripcion: v })}
             />
             <Campo
-              etiqueta="Tecnologías"
-              value={p.tecnologias ?? ''}
-              onChangeText={(v) => editarLista('proyectos', i, { tecnologias: v })}
-              placeholder="Spring Boot, React, PostgreSQL"
+              etiqueta="Herramientas"
+              value={p.herramientas ?? ''}
+              onChangeText={(v) => editarLista('proyectos', i, { herramientas: v })}
+              placeholder="Excel, TPV, Photoshop, Java..."
             />
             <Campo
-              etiqueta="Enlace"
+              etiqueta="Enlace (opcional)"
               value={p.enlace ?? ''}
               autoCapitalize="none"
               onChangeText={(v) => editarLista('proyectos', i, { enlace: v })}
-              placeholder="github.com/..."
+              placeholder="https://..."
             />
           </Elemento>
         ))}

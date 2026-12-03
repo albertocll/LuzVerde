@@ -32,11 +32,14 @@ public class PerfilService {
         perfil.setTitular(limpio(datos.titular()));
         perfil.setTelefono(limpio(datos.telefono()));
         perfil.setLinkedin(limpio(datos.linkedin()));
-        perfil.setGithub(limpio(datos.github()));
+        perfil.setWeb(limpio(datos.web()));
         perfil.setSalarioMinimo(datos.salarioMinimo());
         perfil.setModalidad(datos.modalidad());
         perfil.setUbicacion(limpio(datos.ubicacion()));
-        reemplazar(perfil.getTecnologias(), datos.tecnologias());
+        perfil.setDisponibilidad(limpio(datos.disponibilidad()));
+        perfil.setCarnetConducir(limpio(datos.carnetConducir()));
+        perfil.setVehiculoPropio(datos.vehiculoPropio());
+        reemplazar(perfil.getHabilidades(), datos.habilidades());
         reemplazar(perfil.getExperiencias(), datos.experiencias());
         reemplazar(perfil.getFormaciones(), datos.formaciones());
         reemplazar(perfil.getProyectos(), datos.proyectos());

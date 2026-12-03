@@ -24,7 +24,7 @@ Las llamadas a Claude declaran una herramienta con un esquema JSON y fuerzan su 
 
 Fecha: 2026-11-23
 
-La regla de no inventar experiencia no puede depender de que el modelo obedezca. `GuardianVeracidad` toma los datos duros del perfil, filtra las tecnologías contra el perfil y borra frases que nombran tecnologías que el usuario no tiene. El modelo solo decide el orden y la redacción de las viñetas.
+La regla de no inventar experiencia no puede depender de que el modelo obedezca. `GuardianVeracidad` toma los datos duros del perfil, filtra las habilidades contra el perfil y borra frases que nombran habilidades, herramientas o carnés que el usuario no tiene. El modelo solo decide el orden y la redacción de las viñetas.
 
 ## 5. límite de IA por usuario y día en base de datos
 

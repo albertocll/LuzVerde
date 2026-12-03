@@ -5,11 +5,14 @@ const vacio: Perfil = {
   titular: null,
   telefono: null,
   linkedin: null,
-  github: null,
+  web: null,
   salarioMinimo: null,
   modalidad: null,
   ubicacion: null,
-  tecnologias: [],
+  disponibilidad: null,
+  carnetConducir: null,
+  vehiculoPropio: null,
+  habilidades: [],
   experiencias: [],
   formaciones: [],
   proyectos: [],
@@ -17,10 +20,10 @@ const vacio: Perfil = {
 };
 
 describe('calcularProgreso', () => {
-  it('un perfil vacío está al 0 % y lo primero es el stack', () => {
+  it('un perfil vacío está al 0 % y lo primero son las habilidades', () => {
     const p = calcularProgreso(vacio);
     expect(p.porcentaje).toBe(0);
-    expect(p.pendientes[0]).toContain('stack');
+    expect(p.pendientes[0]).toContain('habilidades');
   });
 
   it('sin perfil cargado también da 0 %', () => {
@@ -34,26 +37,45 @@ describe('calcularProgreso', () => {
       salarioMinimo: 20000,
       modalidad: 'HIBRIDO',
       ubicacion: 'Sevilla',
-      tecnologias: [
+      habilidades: [
         { nombre: 'Java', nivel: 'SOLIDO' },
         { nombre: 'React', nivel: 'MEDIO' },
         { nombre: 'SQL', nivel: 'MEDIO' },
       ],
-      proyectos: [{ nombre: 'App', descripcion: null, enlace: null, tecnologias: null }],
+      proyectos: [{ nombre: 'App', descripcion: null, enlace: null, herramientas: null }],
       formaciones: [{ titulo: 'DAM', centro: null, inicio: null, fin: null }],
       idiomas: [{ nombre: 'Inglés', nivel: 'B1' }],
     };
     expect(calcularProgreso(completo)).toEqual({ porcentaje: 100, pendientes: [] });
   });
 
-  it('dos tecnologías no bastan para el stack', () => {
+  it('dos habilidades no bastan', () => {
     const p = calcularProgreso({
       ...vacio,
-      tecnologias: [
+      habilidades: [
         { nombre: 'Java', nivel: 'SOLIDO' },
         { nombre: 'SQL', nivel: 'MEDIO' },
       ],
     });
     expect(p.porcentaje).toBe(0);
+  });
+
+  it('un perfil de hostelería sin tecnologías también llega al 100 %', () => {
+    const camarera: Perfil = {
+      ...vacio,
+      titular: 'Camarera con 3 años en sala',
+      salarioMinimo: 16000,
+      modalidad: 'PRESENCIAL',
+      ubicacion: 'Cádiz',
+      habilidades: [
+        { nombre: 'Atención al cliente', nivel: 'SOLIDO' },
+        { nombre: 'TPV', nivel: 'SOLIDO' },
+        { nombre: 'Coctelería', nivel: 'MEDIO' },
+      ],
+      experiencias: [{ puesto: 'Camarera', empresa: 'Bar', inicio: '2023-06', fin: null, descripcion: null }],
+      formaciones: [{ titulo: 'Manipulador de alimentos', centro: null, inicio: null, fin: null }],
+      idiomas: [{ nombre: 'Inglés', nivel: 'A2' }],
+    };
+    expect(calcularProgreso(camarera)).toEqual({ porcentaje: 100, pendientes: [] });
   });
 });

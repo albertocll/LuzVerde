@@ -9,20 +9,21 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * Una tecnología del stack del usuario con su nivel.
+ * Una habilidad del usuario con su nivel. Vale para cualquier oficio: "Java", "Atención al cliente",
+ * "Carretilla elevadora", "Manipulador de alimentos" o "Excel".
  */
 @Embeddable
-public class TecnologiaPerfil {
+public class HabilidadPerfil {
 
-    @NotBlank(message = "El nombre de la tecnología es obligatorio")
-    @Size(max = 60)
-    @Column(name = "nombre", nullable = false, length = 60)
+    @NotBlank(message = "El nombre de la habilidad es obligatorio")
+    @Size(max = 100)
+    @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
     @Enumerated(EnumType.STRING)
     @NotNull(message = "El nivel es obligatorio")
     @Column(name = "nivel", nullable = false, length = 20)
-    private NivelTecnologia nivel;
+    private NivelHabilidad nivel;
 
     public String getNombre() {
         return nombre;
@@ -32,11 +33,11 @@ public class TecnologiaPerfil {
         this.nombre = nombre;
     }
 
-    public NivelTecnologia getNivel() {
+    public NivelHabilidad getNivel() {
         return nivel;
     }
 
-    public void setNivel(NivelTecnologia nivel) {
+    public void setNivel(NivelHabilidad nivel) {
         this.nivel = nivel;
     }
 }

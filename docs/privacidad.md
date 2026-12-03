@@ -11,7 +11,7 @@ Alberto [apellidos], [email de contacto]. Luz Verde es un proyecto personal sin 
 ## qué datos se recogen
 
 - Cuenta: nombre, email y contraseña. La contraseña se guarda cifrada con BCrypt y nadie puede leerla.
-- Perfil profesional: titular, teléfono, LinkedIn, GitHub, ubicación, salario mínimo, modalidad, tecnologías, experiencia, formación, proyectos e idiomas. Todo lo escribe el usuario y todos los campos son opcionales.
+- Perfil profesional: titular, teléfono, LinkedIn, web o portfolio, ubicación, disponibilidad, carné de conducir, vehículo propio, salario mínimo, modalidad, habilidades, experiencia, formación, proyectos y logros e idiomas. Todo lo escribe el usuario y todos los campos son opcionales.
 - Candidaturas: empresa, puesto, enlace, estado, fecha y notas.
 - Ofertas que el usuario pega para evaluarlas o para generar un CV, con el resultado de la evaluación y los CV generados.
 

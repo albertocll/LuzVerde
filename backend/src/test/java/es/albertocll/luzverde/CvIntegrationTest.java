@@ -44,9 +44,9 @@ class CvIntegrationTest extends TestBase {
             {
               "titular": "Desarrollador full stack junior",
               "telefono": "600 000 000",
-              "github": "github.com/usuario-prueba",
+              "web": "github.com/usuario-prueba",
               "ubicacion": "Sevilla",
-              "tecnologias": [
+              "habilidades": [
                 {"nombre": "Java", "nivel": "SOLIDO"},
                 {"nombre": "Spring Boot", "nivel": "SOLIDO"},
                 {"nombre": "React", "nivel": "MEDIO"},
@@ -63,7 +63,7 @@ class CvIntegrationTest extends TestBase {
               ],
               "proyectos": [
                 {"nombre": "Gestor de citas", "descripcion": "Aplicación web de citas.",
-                 "tecnologias": "Spring Boot, React, PostgreSQL"}
+                 "herramientas": "Spring Boot, React, PostgreSQL"}
               ],
               "idiomas": [{"nombre": "Inglés", "nivel": "B1"}]
             }
@@ -84,7 +84,7 @@ class CvIntegrationTest extends TestBase {
                 "puesto", "Desarrollador Java junior",
                 "titular", "Desarrollador Java junior",
                 "resumen", "Desarrollador junior con Java y Spring Boot. Experiencia con Kubernetes en producción.",
-                "tecnologias", java.util.List.of("Java", "Kubernetes", "Spring Boot", "AWS"),
+                "habilidades", java.util.List.of("Java", "Kubernetes", "Spring Boot", "AWS"),
                 "experiencias", java.util.List.of(
                         Map.of("indice", 0, "puntos", java.util.List.of(
                                 "Desarrollé endpoints REST con Symfony",
@@ -94,7 +94,7 @@ class CvIntegrationTest extends TestBase {
                         Map.of("indice", 0, "puntos", java.util.List.of(
                                 "Construí un gestor de citas con Spring Boot y React",
                                 "Lo publiqué en AWS"))),
-                "tecnologias_oferta", java.util.List.of("Java", "Spring Boot", "Kubernetes", "AWS"),
+                "habilidades_oferta", java.util.List.of("Java", "Spring Boot", "Kubernetes", "AWS"),
                 "huecos", java.util.List.of("Experiencia profesional con Java"),
                 "carta", CARTA_LARGA));
         when(claude.llamarHerramienta(anyString(), anyString(), eq("redactar_cv"), anyString(), anyMap()))
@@ -137,8 +137,8 @@ class CvIntegrationTest extends TestBase {
             assertThat(documento.getNumberOfPages()).isBetween(1, 2);
             String texto = new PDFTextStripper().getText(documento);
 
-            assertThat(texto).contains("Prueba", "Desarrollador Java junior", "Perfil", "Tecnologías",
-                    "Experiencia", "Proyectos", "Formación", "Idiomas");
+            assertThat(texto).contains("Prueba", "Desarrollador Java junior", "Perfil", "Habilidades",
+                    "Experiencia", "Proyectos y logros", "Formación", "Idiomas");
             assertThat(texto).contains("Java", "Spring Boot", "React");
             assertThat(texto).contains("Desarrollador en prácticas", "Empresa de Prácticas", "02/2026 - 06/2026");
             assertThat(texto).contains("09/2024 - 06/2026", "Inglés: B1");
@@ -222,8 +222,33 @@ class CvIntegrationTest extends TestBase {
         try (PDDocument documento = Loader.loadPDF(pdf)) {
             String texto = new PDFTextStripper().getText(documento);
             assertThat(texto).contains("Prueba");
-            // Sin tecnologías en el perfil, ninguna tecnología puede aparecer.
+            // Sin habilidades en el perfil, ninguna habilidad puede aparecer.
             assertThat(texto).doesNotContain("Java", "Kubernetes", "Spring");
+        }
+    }
+
+    @Test
+    void losDatosDeCarneYDisponibilidadVanAlCvTalCual() throws Exception {
+        String token = registrar();
+        mvc.perform(put("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(token))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"titular": "Mozo de almacén", "carnetConducir": "B, C1", "vehiculoPropio": true,
+                                 "disponibilidad": "Turnos rotativos e incorporación inmediata",
+                                 "habilidades": [{"nombre": "Carretilla elevadora", "nivel": "SOLIDO"}]}
+                                """))
+                .andExpect(status().isOk());
+        long id = generar(token);
+
+        byte[] pdf = mvc.perform(get("/api/v1/cv/{id}/pdf", id).header(HttpHeaders.AUTHORIZATION, bearer(token)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        try (PDDocument documento = Loader.loadPDF(pdf)) {
+            String texto = new PDFTextStripper().getText(documento);
+            assertThat(texto).contains("Habilidades", "Carretilla elevadora", "Otros datos",
+                    "Permiso de conducir: B, C1", "Vehículo propio",
+                    "Disponibilidad: Turnos rotativos e incorporación inmediata");
+            assertThat(texto).doesNotContain("Kubernetes", "Spring");
         }
     }
 }

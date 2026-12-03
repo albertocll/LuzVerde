@@ -89,7 +89,7 @@ class EvaluacionIntegrationTest extends TestBase {
         mvc.perform(put("/api/v1/perfil").header(HttpHeaders.AUTHORIZATION, bearer(token))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"salarioMinimo": 20000, "tecnologias": [{"nombre": "Spring Boot", "nivel": "SOLIDO"}]}
+                                {"salarioMinimo": 20000, "habilidades": [{"nombre": "Spring Boot", "nivel": "SOLIDO"}]}
                                 """))
                 .andExpect(status().isOk());
 

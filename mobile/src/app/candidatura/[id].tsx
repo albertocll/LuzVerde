@@ -101,7 +101,7 @@ export default function DetalleCandidatura() {
       ) : (
         <>
           <AvisoError mensaje={error} />
-          <Campo etiqueta="Puesto" value={puesto} onChangeText={setPuesto} placeholder="Desarrollador Java junior" error={campos.puesto} />
+          <Campo etiqueta="Puesto" value={puesto} onChangeText={setPuesto} placeholder="Camarero, dependienta, mozo de almacén..." error={campos.puesto} />
           <Campo etiqueta="Empresa" value={empresa} onChangeText={setEmpresa} placeholder="Nombre de la empresa" error={campos.empresa} />
           <Campo
             etiqueta="Enlace a la oferta"
