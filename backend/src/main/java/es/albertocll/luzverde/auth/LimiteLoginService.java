@@ -53,11 +53,19 @@ public class LimiteLoginService {
 
     public void registrarFallo(String email, String ip) {
         Instant ahora = reloj.instant();
-        fallos.computeIfAbsent(claveEmail(email), k -> new ArrayDeque<>()).add(ahora);
-        fallos.computeIfAbsent(claveIp(ip), k -> new ArrayDeque<>()).add(ahora);
+        apuntar(claveEmail(email), ahora);
+        apuntar(claveIp(ip), ahora);
         if (fallos.size() > LIMPIAR_A_PARTIR_DE && ahora.isAfter(ultimaLimpieza.plusSeconds(60))) {
             ultimaLimpieza = ahora;
             limpiarCaducados();
+        }
+    }
+
+    /** ArrayDeque no admite escrituras a la vez desde varios hilos: se bloquea la cola, igual que al leerla. */
+    private void apuntar(String clave, Instant ahora) {
+        Deque<Instant> cola = fallos.computeIfAbsent(clave, k -> new ArrayDeque<>());
+        synchronized (cola) {
+            cola.add(ahora);
         }
     }
 

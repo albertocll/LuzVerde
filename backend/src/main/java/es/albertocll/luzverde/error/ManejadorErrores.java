@@ -3,6 +3,7 @@ package es.albertocll.luzverde.error;
 import es.albertocll.luzverde.auth.DemasiadosIntentosException;
 import es.albertocll.luzverde.ia.IaException;
 import es.albertocll.luzverde.ia.IaNoConfiguradaException;
+import es.albertocll.luzverde.ia.IaSaturadaException;
 import es.albertocll.luzverde.ia.LimiteSuperadoException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,6 +43,11 @@ public class ManejadorErrores {
     @ExceptionHandler(LimiteSuperadoException.class)
     public ProblemDetail limite(LimiteSuperadoException e) {
         return problema(HttpStatus.TOO_MANY_REQUESTS, "AI_DAILY_LIMIT", e.getMessage());
+    }
+
+    @ExceptionHandler(IaSaturadaException.class)
+    public ProblemDetail iaSaturada(IaSaturadaException e) {
+        return problema(HttpStatus.TOO_MANY_REQUESTS, "AI_GLOBAL_LIMIT", e.getMessage());
     }
 
     @ExceptionHandler(IaNoConfiguradaException.class)

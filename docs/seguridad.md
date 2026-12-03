@@ -25,7 +25,8 @@ La app guarda nombre, email, contraseña (solo su hash BCrypt), perfil profesion
 | Trazas o mensajes internos en las respuestas | Manejador de errores final con mensaje genérico. `include-stacktrace: never` | `entradasMaliciosasNoRompenNadaNiFiltranTrazas` |
 | Contraseña o hash en las respuestas | Las respuestas de auth solo llevan token, id y nombre | `lasRespuestasNoExponenLaContrasenaNiSuHash` |
 | Clave de la API de Claude expuesta | Solo en variable de entorno del servidor. La app nunca la recibe | Revisión de código y gitleaks en la CI |
-| Gasto descontrolado en la IA | 10 usos por usuario y día, tope de tokens por llamada y límite mensual en la consola de Anthropic | `limiteDeDiezAlDia` |
+| Gasto descontrolado en la IA | 10 usos por usuario y día, 300 al día entre todos (`LIMITE_IA_GLOBAL_DIARIO`), tope de tokens por llamada y límite mensual en la consola de Anthropic | `limiteDeDiezAlDia`, `elTopeGlobalFrenaATodos` |
+| Saltarse el límite de IA con muchas peticiones a la vez | Un candado de PostgreSQL (`pg_advisory_xact_lock`) pone en fila la comprobación y el apunte del uso | `elLimitePorUsuarioAguantaPeticionesALaVez` |
 | Instrucciones escondidas en una oferta (prompt injection) | El texto va entre etiquetas y el prompt dice que es un dato. La salida pasa por un esquema fijo y por `GuardianVeracidad` | Revisión de código |
 | CV con datos inventados | `GuardianVeracidad` | `CvIntegrationTest`, `GuardianVeracidadTest` |
 | Endpoints de administración expuestos | Actuator solo expone `health` sin detalles | `soloElHealthDeActuatorEsPublico` |
@@ -39,4 +40,5 @@ La app guarda nombre, email, contraseña (solo su hash BCrypt), perfil profesion
 - Verificar el email al registrarse. Hoy alguien puede registrar un email ajeno, intentar entrar con su contraseña y deducir por el fallo que el email ya tenía cuenta. El límite del login (5 fallos por email, 20 por IP en 15 minutos) frena esa vía, pero cerrarla del todo pide mandar un enlace por correo, y eso necesita un proveedor de email.
 - Forzar HTTPS en producción. Railway lo sirve por HTTPS y la app debe apuntar a esa URL (fase 5).
 - Poner `FORWARD_HEADERS_STRATEGY=native` en Railway, para que los límites por IP usen la IP real (fase 5). El código ya está probado con Tomcat real; falta la variable en el despliegue.
+- Las evaluaciones y los CV tienen abierta la conexión a la base de datos mientras esperan a la IA (varios segundos). Con 10 llamadas a la vez se agotan las 10 conexiones de Hikari y el resto de peticiones espera. Hay que sacar la llamada a la IA de la transacción en `EvaluacionService` y `CvService`.
 - Revisar la política de privacidad ([borrador](privacidad.md)) antes de publicar.
