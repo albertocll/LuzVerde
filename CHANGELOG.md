@@ -12,6 +12,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### añadido
 
+- APK de prueba en modo demo, publicado en GitHub Releases, con código QR en el README y en la web.
+- Sección de estado en el README y en la web: qué funciona, qué es demo en el APK y qué falta.
 - Plan gratis con 3 usos de IA al día y LuzVerde Premium, una suscripción mensual de Google Play con 30 al día. La pantalla Premium se abre desde Perfil o al gastar los usos. El servidor comprueba cada compra con Google antes de activarla.
 - Perfil con disponibilidad, carné de conducir y vehículo propio. Salen en el CV en el apartado Otros datos.
 - GuardianVeracidad reconoce carnés: si la oferta pide "carnet C" y solo tienes el B, la frase sale del CV y pasa a huecos.

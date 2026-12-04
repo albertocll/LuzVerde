@@ -13,6 +13,8 @@
 
 **Web:** [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/) · [Privacidad](https://luzverde-empleo.netlify.app/privacidad.html) · [Términos](https://luzverde-empleo.netlify.app/terminos.html) · [Borrar la cuenta](https://luzverde-empleo.netlify.app/borrar-cuenta.html)
 
+**Pruébala en Android:** [descarga el APK de prueba](https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk) (modo demo, con datos de ejemplo, sin servidor ni cuenta). Más abajo está [qué hace y qué no](#-estado-del-proyecto).
+
 ![Luz Verde: candidaturas, evaluación de una oferta y CV adaptado](docs/img/mockup.png)
 
 ---
@@ -27,6 +29,38 @@
 - Sirve para **cualquier sector**: hostelería, comercio, logística, sanidad, oficina o tecnología. El perfil guarda habilidades, carnés y disponibilidad, y el evaluador conoce las banderas rojas de cada tipo de oferta, como pagar el uniforme o trabajar sin contrato.
 
 Proyecto de portfolio de Alberto ([github.com/albertocll](https://github.com/albertocll)). Backend propio en Spring Boot con PostgreSQL y app en React Native con Expo.
+
+---
+
+## 📍 Estado del proyecto
+
+A 4 de diciembre de 2026, el código de la app y del servidor está terminado y probado. Lo que falta es ponerlo en internet y en Google Play, y eso depende de cuentas de pago y de la ficha de la tienda.
+
+| | Estado |
+|---|---|
+| Servidor (API, base de datos, IA, CV en PDF y Word, planes) | Hecho y con tests. Funciona en local con Docker |
+| App Android (cuatro pestañas, Premium, modo oscuro, exportar y borrar datos) | Hecha y con tests |
+| Web de presentación, privacidad, términos y borrado de cuenta | Publicada en [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/) |
+| APK de prueba | Publicado, en modo demo |
+| Servidor en internet (Railway) | Preparado (`railway.json`), sin desplegar |
+| Publicación en Google Play | Preparada (`eas.json`, textos e imágenes), sin subir |
+| Cobro de Premium | Programado y apagado hasta tener la cuenta de Play |
+
+### el APK de prueba
+
+<p align="center">
+  <a href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk"><img src="docs/img/qr-apk.png" alt="Código QR que descarga el APK de prueba" width="180"></a>
+</p>
+
+Escanea el código con el móvil o [descarga el APK](https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk) y ábrelo. Android pedirá permiso para instalar apps de fuera de Play Store. Solo funciona en móviles Android de 64 bits.
+
+El APK es la app real en **modo demo**: entras con cualquier email y contraseña, y las candidaturas, el perfil, las evaluaciones y los CV son datos de ejemplo que vuelven a empezar cada vez que cierras la app. No llama a ningún servidor ni a la IA, así que el semáforo y el CV de una oferta nueva son de ejemplo, no un análisis de verdad. Para ver la IA funcionando hay que arrancar el servidor en local con una clave de Anthropic (ver [puesta en marcha](#-puesta-en-marcha)).
+
+### lo que falta
+
+- **Desplegar el servidor en Railway** con PostgreSQL y la clave de Anthropic con límite de gasto. Hasta entonces la app de verdad no tiene a qué conectarse fuera de un ordenador.
+- **Subir la app a Google Play**: generar el AAB con EAS, prueba cerrada con testers y ficha de la tienda.
+- **Activar Premium**: crear la suscripción `luzverde_premium` en Play Console y dar al servidor la cuenta de servicio de Google.
 
 ---
 
@@ -64,7 +98,10 @@ Entra con cualquier email y contraseña. El modo demo no entra en la build de pr
 - 👤 **Perfil profesional** para cualquier oficio: habilidades por niveles, experiencia, proyectos y logros, formación, idiomas, carné de conducir, vehículo propio, disponibilidad, salario mínimo y modalidad
 - 📊 **Barra de progreso del perfil** que te dice qué rellenar para que la IA tenga lo que necesita
 - 🔐 **Autenticación JWT**, token en el almacén seguro de Android y límite de intentos de login
-- 💸 **Gasto de IA controlado**: 3 usos al día en el plan gratis, 30 en Premium y tope de tokens por llamada
+- ⭐ **Plan gratis y Premium**: 3 usos de IA al día gratis y 30 con LuzVerde Premium, una suscripción mensual de Google Play que el servidor comprueba con Google antes de activarla
+- 💸 **Gasto de IA controlado**: límite por usuario, 300 usos al día entre todos y tope de tokens por llamada
+- 🗂 **Tus datos son tuyos**: exportar todo en JSON y borrar la cuenta, una evaluación o un CV desde la app
+- 🌙 **Modo oscuro** que sigue el tema del sistema
 - ♿ **Accesible**: roles, estados y etiquetas en botones, chips, campos y semáforo
 
 ---
@@ -124,6 +161,8 @@ LuzVerde/
 │       ├── evaluacion/      Evaluador de ofertas
 │       ├── cv/              Generador de CV, GuardianVeracidad y renderizadores
 │       ├── ia/              Cliente de Claude y límite de usos
+│       ├── plan/            Plan gratis y Premium, compras de Google Play
+│       ├── cuenta/          Exportar datos y borrar la cuenta
 │       ├── seguridad/       JWT
 │       └── error/           Manejador de errores
 ├── mobile/                  App React Native (Expo)
@@ -279,7 +318,7 @@ Así queda el PDF, generado por `RenderizadorPdf` con un perfil de ejemplo:
 
 </details>
 
-Todas las rutas salvo `/auth/**`, Swagger y `/actuator/health` piden la cabecera `Authorization: Bearer <token>`. Cada usuario solo ve sus datos: lo ajeno responde 404, igual que si no existiera.
+Todas las rutas cuelgan de `/api/v1`. Todas salvo `/auth/**`, `/version`, Swagger y `/actuator/health` piden la cabecera `Authorization: Bearer <token>`. Cada usuario solo ve sus datos: lo ajeno responde 404, igual que si no existiera.
 
 | Método | Ruta | Qué hace |
 |---|---|---|
@@ -291,14 +330,22 @@ Todas las rutas salvo `/auth/**`, Swagger y `/actuator/health` piden la cabecera
 | PUT | `/candidaturas/{id}` | Actualiza una candidatura |
 | DELETE | `/candidaturas/{id}` | Borra una candidatura |
 | GET | `/perfil` | Tu perfil (vacío si no lo has rellenado) |
+| PUT | `/perfil` | Crea o sustituye tu perfil |
 | POST | `/evaluaciones` | Evalúa una oferta con IA y devuelve semáforo, pros, huecos, banderas rojas y acción recomendada |
 | GET | `/evaluaciones` | Tus últimas evaluaciones |
 | GET | `/evaluaciones/{id}` | Detalle de una evaluación |
+| DELETE | `/evaluaciones/{id}` | Borra una evaluación |
 | POST | `/cv` | Genera un CV adaptado a una oferta (PDF y DOCX) y una carta de presentación |
 | GET | `/cv` | Tus CV generados |
+| GET | `/cv/{id}` | Detalle de un CV, con la carta y los huecos |
 | GET | `/cv/{id}/pdf` | Descarga el CV en PDF |
 | GET | `/cv/{id}/docx` | Descarga el CV en Word |
-| PUT | `/perfil` | Crea o sustituye tu perfil |
+| DELETE | `/cv/{id}` | Borra un CV |
+| GET | `/plan` | Tu plan (gratis o Premium) y los usos de IA que te quedan hoy |
+| POST | `/plan/google-play` | Comprueba una compra de Google Play y activa Premium |
+| GET | `/cuenta/exportacion` | Descarga todos tus datos en JSON |
+| DELETE | `/cuenta` | Borra la cuenta y todos sus datos |
+| GET | `/version` | Versión mínima de la app, para avisar de que hay una nueva |
 
 ---
 
@@ -348,8 +395,9 @@ En la app (se fijan al construir):
 - [x] **Fase 2.** Evaluador de ofertas con la API de Claude
 - [x] **Fase 3.** Generador de CV compatible con ATS
 - [x] **Fase 4.** App React Native
-- [ ] **Fase 5.** Despliegue en Railway
-- [ ] **Fase 6.** Publicación en Google Play
+- [x] **Extra.** Cualquier sector, plan Premium, exportar y borrar datos, modo oscuro y APK de prueba
+- [ ] **Fase 5.** Despliegue en Railway. Preparado, falta crear el servicio
+- [ ] **Fase 6.** Publicación en Google Play. Preparada, falta la cuenta de Play Console
 
 El detalle está en la [hoja de ruta](docs/hoja-de-ruta.md).
 
@@ -364,6 +412,7 @@ El detalle está en la [hoja de ruta](docs/hoja-de-ruta.md).
 | [Seguridad](docs/seguridad.md) | Riesgos, medidas y la prueba que cubre cada una |
 | [Interfaz](docs/ux.md) | Principios, pantallas, onboarding y accesibilidad |
 | [Privacidad](docs/privacidad.md) | Borrador de política para Google Play |
+| [Hoja de ruta](docs/hoja-de-ruta.md) | Qué está hecho y qué falta |
 | [Cómo contribuir](CONTRIBUTING.md) | Ramas, commits y pull requests |
 | [Cambios](CHANGELOG.md) | Historial de versiones |
 

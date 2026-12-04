@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0F3D2E">
 <meta property="og:title" content="Luz Verde">
-<meta property="og:image" content="https://raw.githubusercontent.com/albertocll/luz-verde/main/docs/marca/social-preview.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/albertocll/LuzVerde/main/docs/marca/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -166,6 +166,17 @@ section{padding-block:clamp(64px,9vw,112px)}
   .luz{width:46px;height:46px}
   .poste{gap:10px;padding:12px 10px}
 }
+/* pruébala y estado */
+.probar .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
+.qr{display:grid;gap:14px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.qr img{width:200px;height:200px;image-rendering:pixelated;border-radius:8px;background:#fff}
+.qr small{font:500 .78rem var(--mono);color:var(--muted);text-align:center;max-width:22ch}
+.probar .btn.go{justify-self:stretch;justify-content:center}
+.estado{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.estado .capa ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:.95rem}
+.estado .capa h3{display:flex;align-items:center;gap:10px}
+.estado .capa h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media (max-width:900px){.probar .wrap{grid-template-columns:1fr}.estado{grid-template-columns:1fr}.qr{order:2;justify-self:stretch}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -177,6 +188,7 @@ section{padding-block:clamp(64px,9vw,112px)}
     <a class="brand" href="#inicio"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span>Luz Verde</a>
     <nav aria-label="Secciones">
       <a href="#como">Cómo funciona</a>
+      <a href="#probar">Pruébala</a>
       <a href="#pantallas">Pantallas</a>
       <a href="#tecnica">Técnica</a>
       <a class="gh" href="https://github.com/albertocll/LuzVerde">GitHub</a>
@@ -192,10 +204,10 @@ section{padding-block:clamp(64px,9vw,112px)}
         <h1 id="titulo" style="margin-top:18px">Pega la oferta. Te digo si es <em>luz verde</em>.</h1>
         <p class="lead">Luz Verde compara cada oferta con tu perfil real y te da un semáforo con lo que tienes a favor, lo que te falta y las banderas rojas. Si te presentas, te prepara un CV y una carta para esa oferta sin inventar nada. Vale para cualquier oficio: hostelería, comercio, almacén, sanidad, oficina o tecnología.</p>
         <div class="ctas">
-          <a class="btn go" href="https://github.com/albertocll/LuzVerde">Ver el código</a>
-          <a class="btn ghost" href="#pantallas">Ver la app</a>
+          <a class="btn go" href="#probar">Probar en Android</a>
+          <a class="btn ghost" href="https://github.com/albertocll/LuzVerde">Ver el código</a>
         </div>
-        <p class="facts"><span>Java 21 · Spring Boot 3.5</span><span>Expo SDK 58</span><span>126 tests · 95 % cobertura</span></p>
+        <p class="facts"><span>Java 21 · Spring Boot 3.5</span><span>Expo SDK 58</span><span>147 tests · 90 % cobertura</span></p>
       </div>
 
       <div class="demo">
@@ -269,6 +281,50 @@ section{padding-block:clamp(64px,9vw,112px)}
     </div>
   </section>
 
+  <section id="probar" class="probar" aria-labelledby="pro-t">
+    <div class="wrap">
+      <div class="qr">
+        <img src="img/qr-apk.svg" alt="Código QR que descarga el APK de prueba de Luz Verde" width="200" height="200">
+        <small>Escanéalo con la cámara de un móvil Android</small>
+        <a class="btn go" href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk">Descargar el APK</a>
+      </div>
+      <div style="min-width:0">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="eyebrow">Pruébala</p>
+          <h2 id="pro-t">Instálala en tu Android hoy</h2>
+          <p class="lead">El APK de prueba es la app real en modo demo. Entras con cualquier email y contraseña y ves candidaturas, evaluaciones y CV de ejemplo. No necesita cuenta ni conexión con el servidor. Android te pedirá permiso para instalar apps de fuera de Play Store. Funciona en móviles de 64 bits.</p>
+        </div>
+        <div class="estado">
+          <div class="capa" style="--c:var(--go)">
+            <h3>Funciona ya</h3>
+            <ul>
+              <li>Servidor con IA, CV en PDF y Word y planes, probado con tests</li>
+              <li>App con cuatro pestañas, Premium y modo oscuro</li>
+              <li>Exportar tus datos y borrar la cuenta</li>
+              <li>Esta web, privacidad y términos</li>
+            </ul>
+          </div>
+          <div class="capa" style="--c:var(--wait)">
+            <h3>En el APK es demo</h3>
+            <ul>
+              <li>Los datos son de ejemplo y vuelven a empezar al cerrar la app</li>
+              <li>No llama a la IA: el semáforo y el CV de una oferta nueva son de ejemplo</li>
+              <li>Premium se ve, pero aún no se puede comprar</li>
+            </ul>
+          </div>
+          <div class="capa" style="--c:var(--stop)">
+            <h3>Falta</h3>
+            <ul>
+              <li>Poner el servidor en internet (Railway)</li>
+              <li>Publicar la app en Google Play</li>
+              <li>Activar el cobro de Premium en Play Console</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="tecnica" class="garantia" aria-labelledby="tec-t">
     <div class="wrap" style="display:block">
       <div class="sec-head">
@@ -276,26 +332,26 @@ section{padding-block:clamp(64px,9vw,112px)}
         <h2 id="tec-t">Un monorepo con backend y app</h2>
       </div>
       <div class="cifras">
-        <div class="cifra"><b>49</b><span>tests del backend en verde</span></div>
-        <div class="cifra"><b>94 %</b><span>cobertura de líneas (JaCoCo)</span></div>
-        <div class="cifra"><b>22</b><span>tests de la app con Jest</span></div>
-        <div class="cifra"><b>16</b><span>endpoints REST documentados en Swagger</span></div>
+        <div class="cifra"><b>91</b><span>tests del backend en verde</span></div>
+        <div class="cifra"><b>90 %</b><span>cobertura de líneas (JaCoCo)</span></div>
+        <div class="cifra"><b>56</b><span>tests de la app con Jest</span></div>
+        <div class="cifra"><b>24</b><span>endpoints REST documentados en Swagger</span></div>
       </div>
       <div class="stack">
         <div class="capa">
           <h3>Backend</h3>
-          <div class="chips"><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Security + JWT</span><span>PostgreSQL</span><span>OpenPDF</span><span>Apache POI</span></div>
-          <p>Evaluación con claude-haiku-5-5 y herramienta forzada con esquema JSON fijo. Límite de intentos de login, cabeceras de seguridad y Docker Compose para arrancar en local.</p>
+          <div class="chips"><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Security + JWT</span><span>PostgreSQL</span><span>Flyway</span><span>OpenPDF</span><span>Apache POI</span></div>
+          <p>Evaluación con claude-haiku-5-5 y herramienta forzada con esquema JSON fijo. Plan gratis y Premium con la compra comprobada contra Google Play. Migraciones con Flyway, límite de intentos de login, cabeceras de seguridad y Docker Compose para arrancar en local.</p>
         </div>
         <div class="capa">
           <h3>App</h3>
-          <div class="chips"><span>React Native</span><span>Expo SDK 58</span><span>Expo Router</span><span>TypeScript</span><span>SecureStore</span></div>
-          <p>Token guardado en el almacén seguro del sistema, aviso de perfil incompleto y etiquetas de accesibilidad en cada control.</p>
+          <div class="chips"><span>React Native</span><span>Expo SDK 58</span><span>Expo Router</span><span>TypeScript</span><span>SecureStore</span><span>expo-iap</span></div>
+          <p>Token guardado en el almacén seguro del sistema, compra de Premium con Google Play, modo oscuro, aviso de perfil incompleto y etiquetas de accesibilidad en cada control.</p>
         </div>
         <div class="capa">
           <h3>Calidad</h3>
-          <div class="chips"><span>GitHub Actions</span><span>CodeQL</span><span>gitleaks</span><span>Dependabot</span></div>
-          <p>La CI ejecuta los tests en cada push y exige un mínimo de cobertura. Los tests simulan la API de Claude y no gastan créditos.</p>
+          <div class="chips"><span>GitHub Actions</span><span>Testcontainers</span><span>CodeQL</span><span>gitleaks</span><span>Dependency-Check</span><span>Maestro</span></div>
+          <p>La CI ejecuta los tests en cada push contra un PostgreSQL real y exige un mínimo de cobertura. Los tests simulan la API de Claude y no gastan créditos.</p>
         </div>
         <div class="capa">
           <h3>Documentación</h3>
@@ -310,15 +366,15 @@ section{padding-block:clamp(64px,9vw,112px)}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Hoja de ruta</p>
-        <h2 id="ruta-t">Cuatro fases hechas, dos por delante</h2>
+        <h2 id="ruta-t">Cuatro fases hechas, dos preparadas</h2>
       </div>
       <ol class="ruta">
         <li><span class="f">Fase 1</span><b>Base</b><p>Auth JWT, candidaturas, perfil, Swagger.</p></li>
         <li><span class="f">Fase 2</span><b>Evaluador</b><p>Semáforo con Claude y límite de uso.</p></li>
         <li><span class="f">Fase 3</span><b>CV y carta</b><p>PDF y DOCX para ATS sin inventar.</p></li>
-        <li><span class="f">Fase 4</span><b>App Expo</b><p>Cuatro pestañas y 22 tests.</p></li>
-        <li class="pend"><span class="f">Fase 5</span><b>Railway</b><p>Backend desplegado en la nube.</p></li>
-        <li class="pend"><span class="f">Fase 6</span><b>Google Play</b><p>Publicación en la tienda.</p></li>
+        <li><span class="f">Fase 4</span><b>App Expo</b><p>Cuatro pestañas, Premium y modo oscuro.</p></li>
+        <li class="pend"><span class="f">Fase 5</span><b>Railway</b><p>Configuración lista. Falta crear el servicio.</p></li>
+        <li class="pend"><span class="f">Fase 6</span><b>Google Play</b><p>Ficha y build listas. Falta la cuenta de Play.</p></li>
       </ol>
     </div>
   </section>

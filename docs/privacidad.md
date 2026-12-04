@@ -6,7 +6,7 @@ Borrador para la ficha de Google Play y la sección de seguridad de datos. No es
 
 ## quién es el responsable
 
-Alberto [apellidos], [email de contacto]. Luz Verde es un proyecto personal sin ánimo de lucro.
+Alberto [apellidos], [email de contacto]. Luz Verde es un proyecto personal.
 
 ## qué datos se recogen
 
