@@ -9,7 +9,7 @@ on:
       - .github/workflows/apk-demo.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -47,3 +47,11 @@ jobs:
           name: LuzVerde-demo-apk
           path: mobile/LuzVerde-demo.apk
           retention-days: 30
+      - name: Publicar el APK para descargarlo desde el móvil
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-demo --yes --cleanup-tag || true
+          gh release create apk-demo LuzVerde-demo.apk --prerelease --target "$GITHUB_SHA" \
+            --title "APK de prueba (modo demo)" \
+            --notes "App en modo demo con datos de ejemplo. No necesita servidor ni cuenta. Descarga LuzVerde-demo.apk desde el móvil e instálala."
