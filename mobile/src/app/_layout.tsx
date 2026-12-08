@@ -25,6 +25,7 @@ export default function RootLayout() {
             <Stack.Screen name="candidatura/[id]" options={{ title: 'Candidatura' }} />
             <Stack.Screen name="evaluacion/[id]" options={{ title: 'Evaluación' }} />
             <Stack.Screen name="premium" options={{ title: 'Premium' }} />
+            <Stack.Screen name="clave-ia" options={{ title: 'Tu clave de IA' }} />
           </Stack>
         </ComprobadorVersion>
       </ProveedorAuth>

@@ -1,7 +1,7 @@
 package es.albertocll.luzverde.ia;
 
 /**
- * Fallo al hablar con la API de Claude o respuesta que no se puede usar.
+ * Fallo al hablar con la API de IA o respuesta que no se puede usar.
  */
 public class IaException extends RuntimeException {
 

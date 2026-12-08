@@ -95,3 +95,11 @@ La app tiene dos entornos, `desarrollo` y `produccion`, elegidos con `EXPO_PUBLI
 Cada uso de IA cuesta dinero, así que el plan gratis da 3 usos al día y Premium, una suscripción mensual en Google Play, da 30. Google cobra el 15 % de las suscripciones. Se descartó AdMob: da pocos céntimos por usuario, obliga a pedir consentimiento de anuncios y no cubre el coste de la IA.
 
 La app nunca decide si el usuario es Premium. Manda el token de compra a `POST /api/v1/plan/google-play` y el backend lo consulta en la API de Google Play con una cuenta de servicio, comprueba el producto, que la compra se hizo desde esta cuenta (`obfuscatedAccountId`, un hash del id) y que el token no lo use otra cuenta, y la reconoce. Después guarda hasta cuándo está pagada y vuelve a preguntar a Google al vencer y una vez al día, así se ven las renovaciones y los reembolsos sin montar notificaciones en tiempo real. Si Google no responde se mantiene lo último que se sabía.
+
+## 16. clave de IA propia y varios proveedores
+
+El proyecto pasa a ser código abierto con licencia MIT. Para que cualquiera pueda usarlo sin que el gasto de IA recaiga en el servidor, cada usuario puede traer su propia clave de Claude, Gemini, DeepSeek o Qwen.
+
+La clave vive en el móvil, cifrada con SecureStore, y viaja solo en las dos peticiones que usan la IA, en las cabeceras `X-IA-Proveedor` y `X-IA-Clave`. El servidor no la guarda: así una filtración de la base de datos no expone claves de nadie. Con clave propia no se aplica el límite diario, porque el gasto es del usuario.
+
+Gemini, DeepSeek y Qwen hablan el formato de chat de OpenAI, así que un solo cliente sirve para los tres. Se fuerza la llamada a la herramienta con `tool_choice`. DeepSeek y Qwen no lo admiten con el modo de razonamiento encendido, por eso se apaga. Si un modelo contesta con el JSON en el texto en vez de en la herramienta, también se acepta. Se descartó buscar una API gratis sin límites: no existe, y las cuotas gratis se agotan con pocos usuarios.

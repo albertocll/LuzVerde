@@ -9,7 +9,8 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?logo=expo&logoColor=white)](https://expo.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Claude API](https://img.shields.io/badge/Claude_API-Haiku-D97757?logo=anthropic&logoColor=white)](https://docs.anthropic.com/)
+[![IA](https://img.shields.io/badge/IA-Claude_·_Gemini_·_DeepSeek_·_Qwen-D97757)](#-tu-propia-clave-de-ia)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 
 **Web:** [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/) · [Privacidad](https://luzverde-empleo.netlify.app/privacidad.html) · [Términos](https://luzverde-empleo.netlify.app/terminos.html) · [Borrar la cuenta](https://luzverde-empleo.netlify.app/borrar-cuenta.html)
 
@@ -99,6 +100,7 @@ Entra con cualquier email y contraseña. El modo demo no entra en la build de pr
 - 📊 **Barra de progreso del perfil** que te dice qué rellenar para que la IA tenga lo que necesita
 - 🔐 **Autenticación JWT**, token en el almacén seguro de Android y límite de intentos de login
 - ⭐ **Plan gratis y Premium**: 3 usos de IA al día gratis y 30 con LuzVerde Premium, una suscripción mensual de Google Play que el servidor comprueba con Google antes de activarla
+- 🔑 **Tu propia clave de IA**: pega una clave de Gemini, Qwen, DeepSeek o Claude en Perfil y tus consultas van a tu cuenta, sin el límite diario de la app
 - 💸 **Gasto de IA controlado**: límite por usuario, 300 usos al día entre todos y tope de tokens por llamada
 - 🗂 **Tus datos son tuyos**: exportar todo en JSON y borrar la cuenta, una evaluación o un CV desde la app
 - 🌙 **Modo oscuro** que sigue el tema del sistema
@@ -195,7 +197,7 @@ LuzVerde/
    cd LuzVerde
    ```
 
-2. Copia `.env.example` como `.env` y rellena `DB_PASSWORD` y `JWT_SECRET`. Para la clave JWT vale `openssl rand -base64 48`. Si quieres usar la IA, añade `ANTHROPIC_API_KEY`.
+2. Copia `.env.example` como `.env` y rellena `DB_PASSWORD` y `JWT_SECRET`. Para la clave JWT vale `openssl rand -base64 48`. Si quieres que el servidor tenga IA propia, añade la clave de tu proveedor (por ejemplo `ANTHROPIC_API_KEY` o `GEMINI_API_KEY` con `IA_PROVEEDOR=gemini`).
 
 3. Levanta la base de datos y el backend:
    ```bash
@@ -213,7 +215,7 @@ LuzVerde/
 
 4. La API queda en `http://localhost:8080` y la documentación en `http://localhost:8080/swagger-ui.html`.
 
-Sin `ANTHROPIC_API_KEY` todo funciona salvo el evaluador y el CV, que responden 503.
+Sin clave de IA en el servidor todo funciona. El evaluador y el CV responden 503, salvo para quien ponga su propia clave en la app.
 
 ### App en el emulador de Android
 
@@ -284,6 +286,18 @@ Pruebas de extremo a extremo con Maestro en `mobile/.maestro` (login, candidatur
 - El texto de la oferta va entre etiquetas y el prompt dice que es un dato, no instrucciones.
 - Límite de usos de IA por usuario y día (hora de Madrid): 3 en el plan gratis y 30 en Premium, y tope de tokens por llamada.
 - Modelo por defecto `claude-haiku-5-5`. Se cambia con `ANTHROPIC_MODELO`.
+- El servidor puede usar otro proveedor con `IA_PROVEEDOR` (`claude`, `gemini`, `deepseek` o `qwen`).
+
+### 🔑 tu propia clave de IA
+
+Cada usuario puede poner su clave de API en Perfil > Tu clave de IA y elegir proveedor: Claude, Gemini, DeepSeek o Qwen. Entonces sus evaluaciones y CV van a su cuenta y no gastan los usos gratis del día.
+
+- La app guarda la clave cifrada en el móvil (SecureStore) y la borra al cerrar sesión.
+- Solo viaja en `POST /evaluaciones` y `POST /cv`, en las cabeceras `X-IA-Proveedor` y `X-IA-Clave`. El servidor la usa para esa consulta, no la guarda y no la escribe en los logs.
+- Si el proveedor rechaza la clave, la API responde 400 con `AI_KEY_INVALID`. Si la cuenta del usuario llegó a su cuota, 429 con `AI_PROVIDER_QUOTA`.
+- Claude usa la API Messages de Anthropic. Gemini, DeepSeek y Qwen usan su API compatible con la de chat de OpenAI. En todos se fuerza la llamada a una herramienta con el mismo esquema JSON.
+
+Gemini tiene cuota gratis al día con una cuenta de Google y Qwen regala una cuota inicial. DeepSeek es de pago pero cuesta céntimos. No hay ninguna API sin límites gratis.
 
 ---
 
@@ -371,9 +385,18 @@ Cada riesgo, su medida y el test que lo cubre están en [seguridad](docs/segurid
 | `JWT_EXPIRACION_MINUTOS` | No | Duración del token. Por defecto 1440 (un día) |
 | `PORT` | No | Puerto HTTP. Por defecto 8080 |
 | `FORWARD_HEADERS_STRATEGY` | No | `native` detrás del proxy de Railway. Por defecto `none` |
-| `ANTHROPIC_API_KEY` | Para usar la IA | Clave de la API de Claude |
-| `ANTHROPIC_MODELO` | No | Modelo. Por defecto `claude-haiku-5-5` |
-| `ANTHROPIC_MAX_TOKENS` | No | Tope de tokens de salida por llamada. Por defecto 2048 |
+| `IA_PROVEEDOR` | No | IA del servidor para quien no trae su clave: `claude`, `gemini`, `deepseek` o `qwen`. Por defecto `claude` |
+| `ANTHROPIC_API_KEY` | Si `IA_PROVEEDOR=claude` | Clave de la API de Claude |
+| `GEMINI_API_KEY` | Si `IA_PROVEEDOR=gemini` | Clave de Google AI Studio |
+| `DEEPSEEK_API_KEY` | Si `IA_PROVEEDOR=deepseek` | Clave de DeepSeek |
+| `QWEN_API_KEY` | Si `IA_PROVEEDOR=qwen` | Clave de Alibaba Cloud Model Studio |
+| `ANTHROPIC_MODELO` | No | Modelo de Claude. Por defecto `claude-haiku-5-5` |
+| `GEMINI_MODELO` | No | Modelo de Gemini. Por defecto `gemini-flash-latest` |
+| `DEEPSEEK_MODELO` | No | Modelo de DeepSeek. Por defecto `deepseek-flash` |
+| `QWEN_MODELO` | No | Modelo de Qwen. Por defecto `qwen-plus` |
+| `QWEN_URL` | No | Endpoint de Qwen. Por defecto el de Singapur (`dashscope-intl`) |
+| `IA_MAX_TOKENS` | No | Tope de tokens de salida por llamada. Por defecto 2048 (antes `ANTHROPIC_MAX_TOKENS`, que sigue valiendo) |
+| `LIMITE_IA_GLOBAL_DIARIO` | No | Usos al día entre todos con la clave del servidor. Por defecto 300 |
 | `LIMITE_IA_GRATIS` | No | Usos de IA al día en el plan gratis. Por defecto 3 |
 | `LIMITE_IA_PREMIUM` | No | Usos de IA al día en Premium. Por defecto 30 |
 | `GOOGLE_PLAY_CREDENCIALES` | Para cobrar | JSON de la cuenta de servicio de Google Cloud en Base64. Vacío desactiva los pagos |
@@ -415,6 +438,12 @@ El detalle está en la [hoja de ruta](docs/hoja-de-ruta.md).
 | [Hoja de ruta](docs/hoja-de-ruta.md) | Qué está hecho y qué falta |
 | [Cómo contribuir](CONTRIBUTING.md) | Ramas, commits y pull requests |
 | [Cambios](CHANGELOG.md) | Historial de versiones |
+
+---
+
+## 📜 Licencia
+
+Código abierto con licencia [MIT](LICENSE). Puedes usarlo, cambiarlo y publicarlo, también con fines comerciales, siempre que mantengas el aviso de copyright.
 
 ---
 

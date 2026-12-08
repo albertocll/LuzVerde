@@ -1,4 +1,5 @@
 import { File, Paths } from 'expo-file-system';
+import { cabecerasClaveIa } from './claveIa';
 import { cargarUrlServidor } from './config';
 import type {
   Candidatura,
@@ -42,13 +43,15 @@ export function alExpirarSesion(callback: () => void) {
 export const MENSAJES_POR_CODIGO: Record<string, string> = {
   INVALID_CREDENTIALS: 'El email o la contraseña no son correctos.',
   TOO_MANY_ATTEMPTS: 'Demasiados intentos. Espera unos minutos y vuelve a probar.',
-  AI_DAILY_LIMIT: 'Has gastado los usos de IA de hoy. Vuelve mañana o pásate a Premium.',
+  AI_DAILY_LIMIT: 'Has gastado los usos de IA de hoy. Vuelve mañana, pon tu propia clave de IA en Perfil o pásate a Premium.',
   PURCHASE_INVALID: 'Google Play no da por buena esta compra. Si te han cobrado, escríbenos.',
   PURCHASE_OTHER_ACCOUNT: 'Esta suscripción ya está asociada a otra cuenta de LuzVerde.',
   BILLING_NOT_CONFIGURED: 'Los pagos aún no están activos. Inténtalo más adelante.',
   BILLING_FAILED: 'No se ha podido comprobar la compra con Google Play. Prueba en unos minutos.',
   AI_GLOBAL_LIMIT: 'La IA ha llegado a su tope de hoy. Vuelve mañana.',
-  AI_NOT_CONFIGURED: 'El servidor no tiene la IA configurada todavía.',
+  AI_NOT_CONFIGURED: 'El servidor no tiene IA propia. Añade tu clave en Perfil > Tu clave de IA.',
+  AI_KEY_INVALID: 'Tu proveedor de IA no acepta la clave. Revísala en Perfil > Tu clave de IA.',
+  AI_PROVIDER_QUOTA: 'Tu cuenta del proveedor de IA ha llegado a su límite. Espera un poco o revisa tu cuota.',
   AI_FAILED: 'El servicio de IA ha fallado. Prueba otra vez en un rato.',
   VALIDATION_ERROR: 'Revisa los campos marcados.',
   MALFORMED_REQUEST: 'La app ha enviado algo que el servidor no entiende. Actualiza la app.',
@@ -194,13 +197,18 @@ const apiServidor = {
   perfil: () => peticion<Perfil>('/perfil'),
   guardarPerfil: (perfil: Perfil) => peticion<Perfil>('/perfil', { method: 'PUT', body: json(perfil) }),
 
-  evaluar: (ofertaTexto: string) =>
-    peticion<Evaluacion>('/evaluaciones', { method: 'POST', body: json({ ofertaTexto }) }),
+  evaluar: async (ofertaTexto: string) =>
+    peticion<Evaluacion>('/evaluaciones', {
+      method: 'POST',
+      body: json({ ofertaTexto }),
+      headers: await cabecerasClaveIa(),
+    }),
   evaluaciones: () => peticion<EvaluacionResumen[]>('/evaluaciones'),
   evaluacion: (id: number) => peticion<Evaluacion>(`/evaluaciones/${id}`),
   borrarEvaluacion: (id: number) => peticion<void>(`/evaluaciones/${id}`, { method: 'DELETE' }),
 
-  generarCv: (ofertaTexto: string) => peticion<Cv>('/cv', { method: 'POST', body: json({ ofertaTexto }) }),
+  generarCv: async (ofertaTexto: string) =>
+    peticion<Cv>('/cv', { method: 'POST', body: json({ ofertaTexto }), headers: await cabecerasClaveIa() }),
   cvs: () => peticion<Cv[]>('/cv'),
   /** Borra el CV, su PDF, su Word y su carta. */
   borrarCv: (id: number) => peticion<void>(`/cv/${id}`, { method: 'DELETE' }),

@@ -12,6 +12,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### añadido
 
+- Tu propia clave de IA: en Perfil > Tu clave de IA puedes pegar una clave de Gemini, Qwen, DeepSeek o Claude. Tus evaluaciones y CV van a tu cuenta y no gastan los usos gratis del día. La clave se guarda cifrada en el móvil y el servidor no la guarda.
+- El servidor puede usar Claude, Gemini, DeepSeek o Qwen como IA propia con `IA_PROVEEDOR`.
+- Licencia MIT: el proyecto es de código abierto.
 - APK de prueba en modo demo, publicado en GitHub Releases, con código QR en el README y en la web.
 - Sección de estado en el README y en la web: qué funciona, qué es demo en el APK y qué falta.
 - Plan gratis con 3 usos de IA al día y LuzVerde Premium, una suscripción mensual de Google Play con 30 al día. La pantalla Premium se abre desde Perfil o al gastar los usos. El servidor comprueba cada compra con Google antes de activarla.

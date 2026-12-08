@@ -6,6 +6,7 @@ import { api, ErrorApi } from '@/api';
 import { useAuth } from '@/auth';
 import { BarraProgreso } from '@/componentes/AvisoPerfil';
 import { AvisoError, Boton, BotonIcono, Campo, Cargando, Chip, Pantalla, Seccion, Tarjeta } from '@/componentes/ui';
+import { cargarClaveIa, claveOculta, nombreProveedor, type ClaveIa } from '@/claveIa';
 import { cargarUrlServidor, guardarUrlServidor, SERVIDOR_EDITABLE } from '@/config';
 import { esMesValido, oNull } from '@/formato';
 import { textoPlan, textoUsos } from '@/premium';
@@ -54,10 +55,12 @@ export default function PantallaPerfil() {
   const [error, setError] = useState<string | null>(null);
   const [exportando, setExportando] = useState(false);
   const [plan, setPlan] = useState<PlanInfo | null>(null);
+  const [claveIa, setClaveIa] = useState<ClaveIa | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       cargarUrlServidor().then(setUrl);
+      cargarClaveIa().then(setClaveIa);
       api.plan().then(setPlan).catch(() => setPlan(null));
       api
         .perfil()
@@ -246,6 +249,18 @@ export default function PantallaPerfil() {
           </Text>
         </Tarjeta>
       ) : null}
+
+      <Tarjeta estilo={{ marginBottom: espacio.l }} alPulsar={() => router.push('/clave-ia')}>
+        <Text style={texto.etiqueta}>Tu clave de IA</Text>
+        <Text style={[texto.suave, { marginTop: espacio.xs, fontSize: 13 }]}>
+          {claveIa
+            ? `Usando ${nombreProveedor(claveIa.proveedor)} ${claveOculta(claveIa.clave)}. Sin límite diario de la app.`
+            : 'Usa tu clave de Gemini, Qwen, DeepSeek o Claude y no gastes los usos gratis.'}
+        </Text>
+        <Text style={[texto.etiqueta, { marginTop: espacio.s, color: color.primario }]}>
+          {claveIa ? 'Cambiar o quitar' : 'Añadir mi clave'}
+        </Text>
+      </Tarjeta>
 
       <AvisoError mensaje={error} />
 

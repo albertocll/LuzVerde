@@ -1,5 +1,7 @@
 # cómo contribuir
 
+Luz Verde es código abierto con licencia [MIT](LICENSE). Al enviar un pull request aceptas que tu aportación se publique con esa licencia.
+
 ## preparar el entorno
 
 Necesitas Java 21, Maven, Docker, Node 22 y Android Studio con un emulador.

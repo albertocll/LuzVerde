@@ -17,7 +17,7 @@ import java.time.ZoneId;
  * Límite de usos de IA por día natural (hora de Madrid).
  *
  * <p>Hay dos topes. Uno por usuario, que depende de su plan (gratis o Premium) y comparten las
- * evaluaciones y los CV. Y otro para todo el servidor, que frena la factura de Anthropic si alguien
+ * evaluaciones y los CV. Y otro para todo el servidor, que frena la factura de la IA del servidor si alguien
  * crea muchas cuentas.</p>
  */
 @Service
@@ -34,7 +34,7 @@ public class LimiteUsoService {
     private final int limiteGlobalDiario;
 
     public LimiteUsoService(UsoIaRepository usos, PlanService planes, Clock reloj, JdbcTemplate jdbc,
-                            @Value("${luzverde.claude.limite-global-diario:300}") int limiteGlobalDiario) {
+                            @Value("${luzverde.ia.limite-global-diario:300}") int limiteGlobalDiario) {
         this.usos = usos;
         this.planes = planes;
         this.reloj = reloj;
