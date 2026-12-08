@@ -1,6 +1,6 @@
 # hoja de ruta
 
-Actualizada el 4 de diciembre de 2026. Lo que está hecho y lo que falta, agrupado igual que los milestones de GitHub.
+Actualizada el 8 de diciembre de 2026. Lo que está hecho y lo que falta, agrupado igual que los milestones de GitHub.
 
 ## hecho
 
@@ -11,8 +11,8 @@ Actualizada el 4 de diciembre de 2026. Lo que está hecho y lo que falta, agrupa
 - Perfiles de entorno de la app y `eas.json` para APK y AAB.
 - Borrar la cuenta, exportar los datos y borrar evaluaciones y CV sueltos.
 - Selector de fecha nativo, modo oscuro y pruebas de extremo a extremo con Maestro.
-- Web de presentación con privacidad, términos y borrado de cuenta en [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/).
-- [APK de prueba](https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk) en modo demo, con datos de ejemplo y sin servidor.
+- Web de presentación con privacidad, términos y borrado de cuenta en [GitHub Pages](https://albertocll.github.io/LuzVerde/), con la antigua dirección de Netlify redirigiendo a ella.
+- [APK de prueba](https://albertocll.github.io/LuzVerde/descargar/) en modo demo, con datos de ejemplo y sin servidor.
 
 ## fase 5: despliegue
 

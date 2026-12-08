@@ -12,9 +12,9 @@
 [![IA](https://img.shields.io/badge/IA-Claude_·_Gemini_·_DeepSeek_·_Qwen-D97757)](#-tu-propia-clave-de-ia)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 
-**Web:** [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/) · [Privacidad](https://luzverde-empleo.netlify.app/privacidad.html) · [Términos](https://luzverde-empleo.netlify.app/terminos.html) · [Borrar la cuenta](https://luzverde-empleo.netlify.app/borrar-cuenta.html)
+**Web:** [albertocll.github.io/LuzVerde](https://albertocll.github.io/LuzVerde/) · [Privacidad](https://albertocll.github.io/LuzVerde/privacidad.html) · [Términos](https://albertocll.github.io/LuzVerde/terminos.html) · [Borrar la cuenta](https://albertocll.github.io/LuzVerde/borrar-cuenta.html)
 
-**Pruébala en Android:** [descarga el APK de prueba](https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk) (modo demo, con datos de ejemplo, sin servidor ni cuenta). Más abajo está [qué hace y qué no](#-estado-del-proyecto).
+**Pruébala en Android:** [descarga el APK de prueba](https://albertocll.github.io/LuzVerde/descargar/) (modo demo, con datos de ejemplo, sin servidor ni cuenta). Más abajo está [qué hace y qué no](#-estado-del-proyecto).
 
 ![Luz Verde: candidaturas, evaluación de una oferta y CV adaptado](docs/img/mockup.png)
 
@@ -35,14 +35,14 @@ Proyecto de portfolio de Alberto ([github.com/albertocll](https://github.com/alb
 
 ## 📍 Estado del proyecto
 
-A 4 de diciembre de 2026, el código de la app y del servidor está terminado y probado. Lo que falta es ponerlo en internet y en Google Play, y eso depende de cuentas de pago y de la ficha de la tienda.
+A 8 de diciembre de 2026, el código de la app y del servidor está terminado y probado. Lo que falta es ponerlo en internet y en Google Play, y eso depende de cuentas de pago y de la ficha de la tienda.
 
 | | Estado |
 |---|---|
 | Servidor (API, base de datos, IA, CV en PDF y Word, planes) | Hecho y con tests. Funciona en local con Docker |
 | App Android (cuatro pestañas, Premium, modo oscuro, exportar y borrar datos) | Hecha y con tests |
-| Web de presentación, privacidad, términos y borrado de cuenta | Publicada en [luzverde-empleo.netlify.app](https://luzverde-empleo.netlify.app/) |
-| APK de prueba | Publicado, en modo demo |
+| Web de presentación, privacidad, términos y borrado de cuenta | Publicada en [GitHub Pages](https://albertocll.github.io/LuzVerde/) |
+| APK de prueba | Publicado en [Releases](https://github.com/albertocll/LuzVerde/releases/tag/apk-demo), en modo demo |
 | Servidor en internet (Railway) | Preparado (`railway.json`), sin desplegar |
 | Publicación en Google Play | Preparada (`eas.json`, textos e imágenes), sin subir |
 | Cobro de Premium | Programado y apagado hasta tener la cuenta de Play |
@@ -50,7 +50,7 @@ A 4 de diciembre de 2026, el código de la app y del servidor está terminado y 
 ### el APK de prueba
 
 <p align="center">
-  <a href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk"><img src="docs/img/qr-apk.png" alt="Código QR que descarga el APK de prueba" width="180"></a>
+  <a href="https://albertocll.github.io/LuzVerde/descargar/"><img src="docs/img/qr-apk.png" alt="Código QR que descarga el APK de prueba" width="180"></a>
 </p>
 
 Escanea el código con el móvil o [descarga el APK](https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk) y ábrelo. Android pedirá permiso para instalar apps de fuera de Play Store. Solo funciona en móviles Android de 64 bits.
@@ -173,8 +173,8 @@ LuzVerde/
 │   └── src/demo/            API falsa del modo demo (solo web:demo)
 ├── docs/                    Arquitectura, decisiones, seguridad, interfaz y privacidad
 │   └── img/                 Mockup, GIF de la demo y capturas del README
-├── web/                     Página de presentación (luzverde-empleo.netlify.app)
-├── .github/                 CI, CodeQL, Dependabot y plantillas
+├── web/                     Web en GitHub Pages: presentación, legales y descargar/
+├── .github/                 CI, CodeQL, Dependabot, publicación de la web y plantillas
 ├── docker-compose.yml       PostgreSQL y backend para desarrollo local
 └── .env.example             Variables de entorno de ejemplo
 ```
@@ -256,6 +256,24 @@ En producción la app no enseña el campo Servidor y usa siempre la URL de la bu
 cd mobile
 npx eas-cli build --platform android --profile production
 ```
+
+### Compilar el APK de prueba
+
+El APK de prueba se compila en GitHub Actions con el workflow `apk-demo.yml` de la rama `apk-demo`, que lo publica en la prerelease [apk-demo](https://github.com/albertocll/LuzVerde/releases/tag/apk-demo). Para hacerlo en tu ordenador hace falta Android Studio (SDK de Android y JDK 21):
+
+```bash
+cd mobile
+npm ci
+EXPO_PUBLIC_DEMO=1 npx expo prebuild --platform android --no-install
+cd android
+EXPO_PUBLIC_DEMO=1 NODE_ENV=production ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+El APK sale en `mobile/android/app/build/outputs/apk/release/app-release.apk`. Solo se compila para `arm64-v8a`, que cubre los móviles Android de 64 bits.
+
+### Web
+
+La web es HTML estático en `web/`, sin build. El workflow `pages.yml` la copia a la rama `gh-pages` en cada push a `main` que la cambie, y GitHub Pages la sirve en [albertocll.github.io/LuzVerde](https://albertocll.github.io/LuzVerde/). La antigua dirección de Netlify redirige cada página a su equivalente.
 
 ---
 

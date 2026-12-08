@@ -1,0 +1,40 @@
+name: Web en GitHub Pages
+
+# Copia web/ a la rama gh-pages en cada push a main que cambie la web.
+# GitHub Pages sirve esa rama en https://albertocll.github.io/LuzVerde/
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Preparar la web
+        run: |
+          mkdir -p /tmp/sitio
+          cp -r web/. /tmp/sitio/
+          rm -f /tmp/sitio/netlify.toml
+          touch /tmp/sitio/.nojekyll
+
+      - name: Subir a gh-pages
+        run: |
+          cd /tmp/sitio
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Web desde ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
