@@ -16,13 +16,27 @@ luzverde:
     # Clave falsa solo para tests. No se usa en ningún entorno real.
     secreto: dGVzdC1zb2xvLXBhcmEtdGVzdHMtbm8tdXNhci1lbi1wcm9kdWNjaW9uLTEyMzQ1Njc4
     expiracion-minutos: 60
-  claude:
-    api-key: clave-falsa-de-test
-    modelo: modelo-de-test
+  ia:
+    proveedor: claude
     max-tokens: 2048
-    url: http://localhost:9/no-se-usa
     # Todos los tests comparten la base de datos: el tope global se prueba aparte.
     limite-global-diario: 100000
+    claude:
+      url: http://localhost:9/no-se-usa
+      modelo: modelo-de-test
+      api-key: clave-falsa-de-test
+    gemini:
+      url: http://localhost:9/no-se-usa
+      modelo: modelo-de-test
+      api-key: ""
+    deepseek:
+      url: http://localhost:9/no-se-usa
+      modelo: modelo-de-test
+      api-key: ""
+    qwen:
+      url: http://localhost:9/no-se-usa
+      modelo: modelo-de-test
+      api-key: ""
   planes:
     limite-gratis: 10
     limite-premium: 20

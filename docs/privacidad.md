@@ -24,7 +24,8 @@ Para guardar las candidaturas del usuario, evaluar ofertas contra su perfil y ge
 
 ## con quién se comparten
 
-- Anthropic: el texto de la oferta y el perfil se envían a la API de Claude para hacer la evaluación o el CV. [Comprobar y enlazar la política de uso de datos de la API de Anthropic vigente.]
+- Proveedor de IA: el texto de la oferta y el perfil se envían a la API de IA para hacer la evaluación o el CV. Por defecto es Anthropic (Claude). Si el usuario pone su propia clave, los datos van al proveedor que él elija (Anthropic, Google, DeepSeek o Alibaba Cloud) con su cuenta y bajo las condiciones de ese proveedor. [Comprobar y enlazar la política de uso de datos de cada API.]
+- La clave de IA propia se guarda cifrada en el móvil del usuario. El servidor la recibe en cada consulta de IA, la usa solo para esa consulta y no la guarda ni la registra.
 - Railway: aloja el servidor y la base de datos. [Indicar región.]
 - Google Play: cobra la suscripción Premium. El servidor le consulta el estado de la compra con el token. Al comprar, la app envía a Google un identificador anónimo de la cuenta (un hash), nunca el email.
 

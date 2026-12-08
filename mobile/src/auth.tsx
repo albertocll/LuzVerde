@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { almacen } from './almacen';
 import { alExpirarSesion, api, fijarToken } from './api';
+import { borrarClaveIa } from './claveIa';
 import type { Sesion } from './tipos';
 
 const CLAVE_SESION = 'luzverde.sesion';
@@ -57,9 +58,14 @@ export function ProveedorAuth({ children }: { children: ReactNode }) {
       cargando,
       entrar: async (email, password) => guardar(await api.login(email, password)),
       registrarse: async (nombre, email, password) => guardar(await api.registro(nombre, email, password)),
-      salir: () => guardar(null),
+      // Al salir a propósito se borra también la clave de IA, por si otra persona usa el móvil.
+      salir: async () => {
+        await borrarClaveIa();
+        await guardar(null);
+      },
       borrarCuenta: async () => {
         await api.borrarCuenta();
+        await borrarClaveIa();
         await guardar(null);
       },
     }),

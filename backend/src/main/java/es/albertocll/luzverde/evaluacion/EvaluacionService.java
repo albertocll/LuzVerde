@@ -6,7 +6,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import es.albertocll.luzverde.error.NoEncontradoException;
 import es.albertocll.luzverde.evaluacion.EvaluacionDtos.EvaluacionResponse;
 import es.albertocll.luzverde.evaluacion.EvaluacionDtos.EvaluacionResumen;
-import es.albertocll.luzverde.ia.ClaudeClient;
+import es.albertocll.luzverde.ia.ClaveIa;
+import es.albertocll.luzverde.ia.ClienteIa;
 import es.albertocll.luzverde.ia.IaException;
 import es.albertocll.luzverde.ia.LectorJson;
 import es.albertocll.luzverde.ia.LimiteUsoService;
@@ -77,25 +78,25 @@ public class EvaluacionService {
     private final EvaluacionRepository evaluaciones;
     private final UsuarioRepository usuarios;
     private final PerfilService perfiles;
-    private final ClaudeClient claude;
+    private final ClienteIa ia;
     private final LimiteUsoService limite;
     private final ObjectMapper json;
 
     public EvaluacionService(EvaluacionRepository evaluaciones, UsuarioRepository usuarios, PerfilService perfiles,
-                             ClaudeClient claude, LimiteUsoService limite, ObjectMapper json) {
+                             ClienteIa ia, LimiteUsoService limite, ObjectMapper json) {
         this.evaluaciones = evaluaciones;
         this.usuarios = usuarios;
         this.perfiles = perfiles;
-        this.claude = claude;
+        this.ia = ia;
         this.limite = limite;
         this.json = json;
     }
 
     /**
-     * Sin @Transactional a propósito: la llamada a Claude tarda segundos y no debe tener una conexión
+     * Sin @Transactional a propósito: la llamada a la IA tarda segundos y no debe tener una conexión
      * de la base de datos ocupada mientras tanto. Cada lectura y el guardado final van en su propia transacción.
      */
-    public EvaluacionResponse evaluar(Long usuarioId, String ofertaTexto) {
+    public EvaluacionResponse evaluar(Long usuarioId, String ofertaTexto, ClaveIa propia) {
         String oferta = ofertaTexto.trim();
         String mensaje = """
                 <perfil>
@@ -107,8 +108,11 @@ public class EvaluacionService {
                 </oferta>
                 """.formatted(perfilEnJson(usuarioId), oferta);
 
-        limite.consumir(usuarioId, "EVALUACION");
-        JsonNode salida = claude.llamarHerramienta(SISTEMA, mensaje, HERRAMIENTA,
+        // Con la clave del usuario la consulta la paga él: no gasta su cupo diario ni el del servidor.
+        if (propia == null) {
+            limite.consumir(usuarioId, "EVALUACION");
+        }
+        JsonNode salida = ia.llamarHerramienta(propia, SISTEMA, mensaje, HERRAMIENTA,
                 "Guarda la evaluación de la oferta para el usuario", ESQUEMA);
 
         Evaluacion evaluacion = new Evaluacion(usuarios.getReferenceById(usuarioId), oferta);

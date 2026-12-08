@@ -50,17 +50,35 @@ luzverde:
     secreto: ${JWT_SECRET}
     expiracion-minutos: ${JWT_EXPIRACION_MINUTOS:1440}
 
-  claude:
-    api-key: ${ANTHROPIC_API_KEY:}
-    # El modelo más pequeño que da buenos resultados. Se puede cambiar sin tocar código.
-    modelo: ${ANTHROPIC_MODELO:claude-haiku-5-5}
-    max-tokens: ${ANTHROPIC_MAX_TOKENS:2048}
-    url: https://api.anthropic.com/v1/messages
-    # Tope de usos de IA al día entre todos los usuarios. Frena el gasto si alguien crea muchas cuentas.
+  ia:
+    # Proveedor que usa el servidor cuando el usuario no trae su propia clave:
+    # claude, gemini, deepseek o qwen. Solo hace falta la clave de ese proveedor.
+    proveedor: ${IA_PROVEEDOR:claude}
+    max-tokens: ${IA_MAX_TOKENS:${ANTHROPIC_MAX_TOKENS:2048}}
+    # Tope de usos de IA al día entre todos los usuarios que van con la clave del servidor.
+    # Frena el gasto si alguien crea muchas cuentas. Quien trae su clave no cuenta aquí.
     limite-global-diario: ${LIMITE_IA_GLOBAL_DIARIO:300}
+    # Modelos pequeños que dan buenos resultados. Se pueden cambiar sin tocar código.
+    claude:
+      url: https://api.anthropic.com/v1/messages
+      modelo: ${ANTHROPIC_MODELO:claude-haiku-5-5}
+      api-key: ${ANTHROPIC_API_KEY:}
+    gemini:
+      url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+      modelo: ${GEMINI_MODELO:gemini-flash-latest}
+      api-key: ${GEMINI_API_KEY:}
+    deepseek:
+      url: https://api.deepseek.com/chat/completions
+      modelo: ${DEEPSEEK_MODELO:deepseek-flash}
+      api-key: ${DEEPSEEK_API_KEY:}
+    qwen:
+      # Región de Singapur de Alibaba Cloud Model Studio, la que da claves fuera de China.
+      url: ${QWEN_URL:https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions}
+      modelo: ${QWEN_MODELO:qwen-plus}
+      api-key: ${QWEN_API_KEY:}
 
   planes:
-    # Usos de IA al día. El gratis es corto porque cada uso cuesta dinero en la API de Claude.
+    # Usos de IA al día. El gratis es corto porque cada uso con la clave del servidor cuesta dinero.
     limite-gratis: ${LIMITE_IA_GRATIS:3}
     # Premium: tope alto pero con techo, para que una cuenta no dispare el gasto.
     limite-premium: ${LIMITE_IA_PREMIUM:30}

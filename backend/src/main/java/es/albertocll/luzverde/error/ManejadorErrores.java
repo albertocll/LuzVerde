@@ -1,6 +1,8 @@
 package es.albertocll.luzverde.error;
 
 import es.albertocll.luzverde.auth.DemasiadosIntentosException;
+import es.albertocll.luzverde.ia.ClaveIaNoValidaException;
+import es.albertocll.luzverde.ia.CuotaProveedorException;
 import es.albertocll.luzverde.ia.IaException;
 import es.albertocll.luzverde.ia.IaNoConfiguradaException;
 import es.albertocll.luzverde.ia.IaSaturadaException;
@@ -76,6 +78,16 @@ public class ManejadorErrores {
     @ExceptionHandler(IaSaturadaException.class)
     public ProblemDetail iaSaturada(IaSaturadaException e) {
         return problema(HttpStatus.TOO_MANY_REQUESTS, "AI_GLOBAL_LIMIT", e.getMessage());
+    }
+
+    @ExceptionHandler(ClaveIaNoValidaException.class)
+    public ProblemDetail claveIa(ClaveIaNoValidaException e) {
+        return problema(HttpStatus.BAD_REQUEST, "AI_KEY_INVALID", e.getMessage());
+    }
+
+    @ExceptionHandler(CuotaProveedorException.class)
+    public ProblemDetail cuotaProveedor(CuotaProveedorException e) {
+        return problema(HttpStatus.TOO_MANY_REQUESTS, "AI_PROVIDER_QUOTA", e.getMessage());
     }
 
     @ExceptionHandler(IaNoConfiguradaException.class)

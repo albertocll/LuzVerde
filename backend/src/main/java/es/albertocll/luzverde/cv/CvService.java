@@ -6,7 +6,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import es.albertocll.luzverde.cv.ContenidoCv.Apartado;
 import es.albertocll.luzverde.cv.CvDtos.CvResponse;
 import es.albertocll.luzverde.error.NoEncontradoException;
-import es.albertocll.luzverde.ia.ClaudeClient;
+import es.albertocll.luzverde.ia.ClaveIa;
+import es.albertocll.luzverde.ia.ClienteIa;
 import es.albertocll.luzverde.ia.LectorJson;
 import es.albertocll.luzverde.ia.LimiteUsoService;
 import es.albertocll.luzverde.perfil.Experiencia;
@@ -81,18 +82,18 @@ public class CvService {
     private final CvRepository cvs;
     private final UsuarioRepository usuarios;
     private final PerfilService perfiles;
-    private final ClaudeClient claude;
+    private final ClienteIa ia;
     private final LimiteUsoService limite;
     private final RenderizadorPdf pdf;
     private final RenderizadorDocx docx;
     private final ObjectMapper json;
 
-    public CvService(CvRepository cvs, UsuarioRepository usuarios, PerfilService perfiles, ClaudeClient claude,
+    public CvService(CvRepository cvs, UsuarioRepository usuarios, PerfilService perfiles, ClienteIa ia,
                      LimiteUsoService limite, RenderizadorPdf pdf, RenderizadorDocx docx, ObjectMapper json) {
         this.cvs = cvs;
         this.usuarios = usuarios;
         this.perfiles = perfiles;
-        this.claude = claude;
+        this.ia = ia;
         this.limite = limite;
         this.pdf = pdf;
         this.docx = docx;
@@ -100,10 +101,10 @@ public class CvService {
     }
 
     /**
-     * Sin @Transactional a propósito: la llamada a Claude tarda segundos y no debe tener una conexión
+     * Sin @Transactional a propósito: la llamada a la IA tarda segundos y no debe tener una conexión
      * de la base de datos ocupada mientras tanto. Cada lectura y el guardado final van en su propia transacción.
      */
-    public CvResponse generar(Long usuarioId, String ofertaTexto) {
+    public CvResponse generar(Long usuarioId, String ofertaTexto, ClaveIa propia) {
         Usuario usuario = usuarios.findById(usuarioId)
                 .orElseThrow(() -> new NoEncontradoException("Usuario no encontrado"));
         PerfilDto perfil = perfiles.obtener(usuarioId);
@@ -118,8 +119,11 @@ public class CvService {
                 </oferta>
                 """.formatted(enJson(perfilConIndices(perfil)), ofertaTexto.trim());
 
-        limite.consumir(usuarioId, "CV");
-        JsonNode salida = claude.llamarHerramienta(SISTEMA, mensaje, HERRAMIENTA,
+        // Con la clave del usuario la consulta la paga él: no gasta su cupo diario ni el del servidor.
+        if (propia == null) {
+            limite.consumir(usuarioId, "CV");
+        }
+        JsonNode salida = ia.llamarHerramienta(propia, SISTEMA, mensaje, HERRAMIENTA,
                 "Guarda el CV adaptado y la carta", ESQUEMA);
 
         List<String> habilidadesOferta = textos(salida, "habilidades_oferta", 60, 60);

@@ -1,7 +1,7 @@
 package es.albertocll.luzverde;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import es.albertocll.luzverde.ia.ClaudeClient;
+import es.albertocll.luzverde.ia.ClienteIa;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -23,6 +23,7 @@ import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -75,7 +76,7 @@ class CvIntegrationTest extends TestBase {
             + "Aprendo rápido y me gusta trabajar en equipo. ".repeat(12);
 
     @MockitoBean
-    ClaudeClient claude;
+    ClienteIa ia;
 
     @BeforeEach
     void simularIa() throws Exception {
@@ -97,7 +98,7 @@ class CvIntegrationTest extends TestBase {
                 "habilidades_oferta", java.util.List.of("Java", "Spring Boot", "Kubernetes", "AWS"),
                 "huecos", java.util.List.of("Experiencia profesional con Java"),
                 "carta", CARTA_LARGA));
-        when(claude.llamarHerramienta(anyString(), anyString(), eq("redactar_cv"), anyString(), anyMap()))
+        when(ia.llamarHerramienta(any(), anyString(), anyString(), eq("redactar_cv"), anyString(), anyMap()))
                 .thenReturn(salida);
     }
 
