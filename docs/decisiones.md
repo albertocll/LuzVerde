@@ -114,3 +114,20 @@ Netlify no se borra. La dirección `luzverde-empleo.netlify.app/borrar-cuenta.ht
 
 La página `descargar/` empieza sola la descarga del APK de prueba con una meta refresh de un segundo y tiene un botón por si el navegador la bloquea. El QR apunta a esa página y no al archivo del APK, así que si el APK cambia de sitio basta con tocar una página.
 
+## 18. demo web completa sin publicar
+
+Fecha: 2026-12-09
+
+La app entera se puede probar en el navegador con `npm run web:demo` (datos inventados, sin backend), y la landing trae una demo jugable del semáforo que no necesita nada más. La demo completa, en cambio, no está publicada en GitHub Pages: publicarla es exportar la app web con `npm run export:demo` y subirla, y eso se hace a mano como en Hot Guy Loading, no en el workflow que publica la web. Se deja como decisión pendiente: cuando Alberto lo diga, se publica en `albertocll.github.io/LuzVerde/demo/`. No se publica nada a escondidas dentro de una PR de documentación.
+
+## 19. en modo demo no se muestra ninguna dirección de servidor
+
+Fecha: 2026-12-09
+
+La demo no usa servidor, pero enseñaba el campo de la URL con `10.0.2.2`, que solo tiene sentido en el emulador de Android. Eso confundía: parecía que la demo necesitaba un servidor. Desde el cambio 359b21e el campo no se muestra en modo demo. La URL del backend solo aparece cuando la app va contra un servidor de verdad.
+
+## 20. capturas y GIF reales pendientes de probar el APK en el móvil
+
+Fecha: 2026-12-09
+
+Las capturas de `docs/img/` y el GIF de la demo salen del modo demo en el navegador, con datos inventados. Sirven para enseñar el flujo, pero no son capturas del APK real corriendo en un móvil. Las capturas reales (dos pantallas) y el GIF con el APK instalado solo se pueden hacer probando el APK en el móvil de Alberto, y eso aún no ha pasado. Hasta entonces no se sustituyen: mejor unas capturas honestas del modo demo que unas inventadas. Pendiente de Alberto: instalar el APK, recorrer la app y pasar las capturas.

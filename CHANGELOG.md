@@ -12,6 +12,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### añadido
 
+- Secciones «Cómo se usa» y «Demo» en el README: cómo se usa la app paso a paso y cómo probar la demo jugable del semáforo en la web y la app completa en el navegador sin backend.
+- Página de descarga con código QR y aviso de iPhone: el QR abre la página de descarga del APK y la página dice que de momento no hay versión para iOS.
+- Decisiones 18, 19 y 20: demo web completa sin publicar, en modo demo no se muestra la dirección del servidor, y capturas y GIF reales pendientes de probar el APK en el móvil.
 - Tu propia clave de IA: en Perfil > Tu clave de IA puedes pegar una clave de Gemini, Qwen, DeepSeek o Claude. Tus evaluaciones y CV van a tu cuenta y no gastan los usos gratis del día. La clave se guarda cifrada en el móvil y el servidor no la guarda.
 - El servidor puede usar Claude, Gemini, DeepSeek o Qwen como IA propia con `IA_PROVEEDOR`.
 - Licencia MIT: el proyecto es de código abierto.
