@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargando Luz Verde</title>
+<meta name="theme-color" content="#0F3D2E">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta http-equiv="refresh" content="1;url=https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk">
+<style>
+  :root { --bg: #0B1612; --card: #12211B; --line: #22362D; --text: #E7EFEA; --muted: #9AAEA5; --accent: #22C55E; --on: #062616; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+  .box { max-width: 420px; width: 100%; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 28px; }
+  img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 24px; margin: 18px 0 8px; }
+  p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 22px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 0 0 26px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); animation: load 1.2s ease-out forwards; }
+  @keyframes load { to { width: 100%; } }
+  .btn { display: inline-block; background: var(--accent); color: var(--on); font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 14px; }
+  .small { font-size: 13px; margin: 22px 0 0; }
+  .small a { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="../apple-touch-icon.png" alt="Icono de Luz Verde">
+    <h1>Descargando el APK…</h1>
+    <p>La descarga empieza sola en un segundo. Cuando termine, ábrelo y acepta instalar apps de fuera de Play Store.</p>
+    <div class="bar"><i></i></div>
+    <a class="btn" href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk">Si no empieza, pulsa aquí</a>
+    <p class="small">APK de prueba en modo demo, con datos de ejemplo. Solo para Android de 64 bits. <a href="../">Volver a la web</a></p>
+  </div>
+</body>
+</html>
