@@ -155,6 +155,9 @@ section{padding-block:clamp(64px,9vw,112px)}
 .pie .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;padding-block:64px}
 .pie h2{color:var(--pine-ink);max-width:16ch}
 .pie small{display:block;margin-top:18px;color:#8FB5A3;font:500 .8rem var(--mono)}
+.pie .qr-pie{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pie .qr-pie img{width:160px;height:160px;border-radius:16px}
+.pie .qr-pie p{color:#8FB5A3;font:500 .8rem var(--mono);max-width:26ch;text-align:center;margin-bottom:6px}
 
 @media (max-width:900px){
   .hero .wrap,.garantia .wrap{grid-template-columns:1fr}
@@ -169,7 +172,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 /* pruébala y estado */
 .probar .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
 .qr{display:grid;gap:14px;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
-.qr img{width:200px;height:200px;image-rendering:pixelated;border-radius:8px;background:#fff}
+.qr img{width:200px;height:200px;border-radius:18px}
 .qr small{font:500 .78rem var(--mono);color:var(--muted);text-align:center;max-width:22ch}
 .probar .btn.go{justify-self:stretch;justify-content:center}
 .estado{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
@@ -286,7 +289,7 @@ section{padding-block:clamp(64px,9vw,112px)}
       <div class="qr">
         <img src="img/qr-apk.svg" alt="Código QR que descarga el APK de prueba de Luz Verde" width="200" height="200">
         <small>Escanéalo con la cámara de un móvil Android</small>
-        <a class="btn go" href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk">Descargar el APK</a>
+        <a class="btn go" href="descargar/">Descargar el APK</a>
       </div>
       <div style="min-width:0">
         <div class="sec-head" style="margin-bottom:0">
@@ -386,7 +389,9 @@ section{padding-block:clamp(64px,9vw,112px)}
       <h2>¿Quieres ver cómo está hecho?</h2>
       <small>Proyecto de portfolio de Alberto · 2026 · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="borrar-cuenta.html">Borrar la cuenta</a></small>
     </div>
-    <div class="ctas" style="margin-top:0">
+    <div class="qr-pie">
+      <a href="descargar/"><img src="img/qr-apk.svg" alt="Código QR que descarga el APK de prueba de Luz Verde" width="160" height="160" loading="lazy"></a>
+      <p>¿Estás en el ordenador? Escanea con el móvil y la descarga empieza sola.</p>
       <a class="btn go" href="https://github.com/albertocll/LuzVerde">Repositorio en GitHub</a>
     </div>
   </div>

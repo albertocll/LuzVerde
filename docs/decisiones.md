@@ -103,3 +103,14 @@ El proyecto pasa a ser código abierto con licencia MIT. Para que cualquiera pue
 La clave vive en el móvil, cifrada con SecureStore, y viaja solo en las dos peticiones que usan la IA, en las cabeceras `X-IA-Proveedor` y `X-IA-Clave`. El servidor no la guarda: así una filtración de la base de datos no expone claves de nadie. Con clave propia no se aplica el límite diario, porque el gasto es del usuario.
 
 Gemini, DeepSeek y Qwen hablan el formato de chat de OpenAI, así que un solo cliente sirve para los tres. Se fuerza la llamada a la herramienta con `tool_choice`. DeepSeek y Qwen no lo admiten con el modo de razonamiento encendido, por eso se apaga. Si un modelo contesta con el JSON en el texto en vez de en la herramienta, también se acepta. Se descartó buscar una API gratis sin límites: no existe, y las cuotas gratis se agotan con pocos usuarios.
+
+## 17. web en GitHub Pages y Netlify como redirección
+
+Fecha: 2026-12-08
+
+La web pasa de Netlify a GitHub Pages, igual que la de Hot Guy Loading, para tener web, código y APK en el mismo sitio. Un workflow copia `web/` a la rama `gh-pages` en cada push a `main` que la cambie. No hay build: la web es HTML estático.
+
+Netlify no se borra. La dirección `luzverde-empleo.netlify.app/borrar-cuenta.html` está registrada en Google Play como página para borrar la cuenta, y otros enlaces antiguos pueden seguir circulando. Netlify responde con una redirección 301 de cada página a su equivalente en GitHub Pages.
+
+La página `descargar/` empieza sola la descarga del APK de prueba con una meta refresh de un segundo y tiene un botón por si el navegador la bloquea. El QR apunta a esa página y no al archivo del APK, así que si el APK cambia de sitio basta con tocar una página.
+
