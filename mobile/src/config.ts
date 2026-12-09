@@ -11,8 +11,14 @@ export type Entorno = 'desarrollo' | 'produccion';
  */
 export const ENTORNO: Entorno = process.env.EXPO_PUBLIC_ENTORNO === 'produccion' ? 'produccion' : 'desarrollo';
 
-/** En producción la URL del backend es fija y la app no deja cambiarla. */
-export const SERVIDOR_EDITABLE = ENTORNO === 'desarrollo';
+/** Modo demo (EXPO_PUBLIC_DEMO=1): datos de ejemplo en el móvil, sin servidor. */
+export const MODO_DEMO = process.env.EXPO_PUBLIC_DEMO === '1';
+
+/**
+ * En producción la URL del backend es fija y la app no deja cambiarla.
+ * En modo demo no hay servidor, así que tampoco se enseña ninguna dirección.
+ */
+export const SERVIDOR_EDITABLE = ENTORNO === 'desarrollo' && !MODO_DEMO;
 
 /**
  * URL del backend por defecto. En desarrollo sale de EXPO_PUBLIC_API_URL o, si no está, del
@@ -25,7 +31,7 @@ export function urlPorDefecto(entorno: Entorno, apiUrl: string | undefined, plat
   return plataforma === 'android' ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
 }
 
-export const URL_POR_DEFECTO = urlPorDefecto(ENTORNO, process.env.EXPO_PUBLIC_API_URL, Platform.OS);
+export const URL_POR_DEFECTO = MODO_DEMO ? '' : urlPorDefecto(ENTORNO, process.env.EXPO_PUBLIC_API_URL, Platform.OS);
 
 let urlActual: string | null = null;
 
