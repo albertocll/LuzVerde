@@ -22,6 +22,11 @@
   .btn { display: inline-block; background: var(--accent); color: var(--on); font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 14px; }
   .small { font-size: 13px; margin: 22px 0 0; }
   .small a { color: var(--text); }
+  .qr { margin: 0 0 22px; }
+  .qr img { width: 160px; height: 160px; border-radius: 16px; }
+  .qr figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .ios { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 22px; text-align: left; }
+  .ios p { margin: 0; }
   @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } }
 </style>
 </head>
@@ -32,6 +37,13 @@
     <p>La descarga empieza sola en un segundo. Cuando termine, ábrelo y acepta instalar apps de fuera de Play Store.</p>
     <div class="bar"><i></i></div>
     <a class="btn" href="https://github.com/albertocll/LuzVerde/releases/download/apk-demo/LuzVerde-demo.apk">Si no empieza, pulsa aquí</a>
+    <figure class="qr">
+      <img src="../img/qr-apk.svg" alt="Código QR que descarga el APK de prueba de Luz Verde" width="160" height="160">
+      <figcaption>Escanea este código con la cámara de un móvil Android para abrir esta página y descargar el APK</figcaption>
+    </figure>
+    <div class="ios">
+      <p><strong>¿iPhone?</strong> De momento no hay versión para iOS: la app es solo para Android. Puedes ver <a href="../">cómo funciona en la web</a> y probar la demo del semáforo sin instalar nada.</p>
+    </div>
     <p class="small">APK de prueba en modo demo, con datos de ejemplo. Solo para Android de 64 bits. <a href="../">Volver a la web</a></p>
   </div>
 </body>

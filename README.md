@@ -33,9 +33,20 @@ Proyecto de portfolio de Alberto ([github.com/albertocll](https://github.com/alb
 
 ---
 
+## 🚀 Cómo se usa
+
+1. **Instala el APK de prueba** en tu Android (o abre la [demo en el navegador](#-demo)). Entras con cualquier email y contraseña: es el modo demo, con datos de ejemplo.
+2. **Rellena tu perfil una vez**: habilidades con nivel, experiencia, formación, idiomas, carnés, disponibilidad, salario mínimo y modalidad. La app te avisa de lo que te falta para que la IA tenga lo que necesita.
+3. **Pega el texto de una oferta** en Evaluar. El semáforo te dice si encaja contigo, qué tienes a favor, qué te falta, qué banderas rojas ve y qué harías en tu lugar.
+4. **Genera el CV** para esa oferta: PDF y Word pensados para ATS, más una carta de presentación de 150 palabras como máximo. La candidatura queda guardada con su estado.
+
+Si la oferta pide algo que no está en tu perfil, no aparece en el CV y te lo dice como hueco. Con la app de verdad (servidor en marcha) el análisis lo hace la IA; en el modo demo el semáforo y el CV de una oferta nueva son de ejemplo.
+
+---
+
 ## 📍 Estado del proyecto
 
-A 8 de diciembre de 2026, el código de la app y del servidor está terminado y probado. Lo que falta es ponerlo en internet y en Google Play, y eso depende de cuentas de pago y de la ficha de la tienda.
+A 9 de diciembre de 2026, el código de la app y del servidor está terminado y probado. Lo que falta es ponerlo en internet y en Google Play, y eso depende de cuentas de pago y de la ficha de la tienda.
 
 | | Estado |
 |---|---|
@@ -77,7 +88,15 @@ El APK es la app real en **modo demo**: entras con cualquier email y contraseña
 |:---:|:---:|:---:|:---:|:---:|
 | ![Candidaturas](docs/img/candidaturas.png) | ![Evaluar](docs/img/evaluar.png) | ![Evaluación verde](docs/img/evaluacion.png) | ![CV](docs/img/cv.png) | ![Perfil](docs/img/perfil.png) |
 
-Las capturas salen del **modo demo**, con datos inventados. Para verlo en tu navegador sin backend:
+Las capturas salen del **modo demo**, con datos inventados. Para probarla tú en el navegador, mira la [demo](#-demo).
+
+---
+
+## 🎮 Demo
+
+Sin instalar nada, la [web](https://albertocll.github.io/LuzVerde/) trae una demo jugable del semáforo: tres ofertas de ejemplo de sectores distintos (dependienta de moda, programador junior y camarero de eventos). Toca las luces y verás el veredicto, los pros, los huecos y la acción recomendada de cada una. No llama a ningún servidor: todo pasa en tu navegador.
+
+La app completa también se prueba en el navegador, con datos de ejemplo y sin backend:
 
 ```bash
 cd mobile
@@ -86,6 +105,8 @@ npm run web:demo
 ```
 
 Entra con cualquier email y contraseña. El modo demo no entra en la build de producción: solo se activa con `EXPO_PUBLIC_DEMO=1` y Metro elimina ese código de la build normal.
+
+La demo web completa aún no está publicada en GitHub Pages: de momento se arranca en local. Publicarla es una decisión pendiente (ver [decisión 18](docs/decisiones.md)).
 
 ---
 
