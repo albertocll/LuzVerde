@@ -2,7 +2,7 @@ name: APK de prueba (modo demo)
 
 # Compila un APK instalable de la app en modo demo (datos de ejemplo, sin servidor).
 # Se lanza a mano desde la pestaña Actions o al cambiar este archivo.
-# Recompilado el 09/12/2026 con lo último de main (clave de IA propia, PR #83).
+# Recompilado el 09/12/2026 con lo último de main (PR #83 y #86, demo sin dirección de servidor).
 on:
   workflow_dispatch:
   push:
